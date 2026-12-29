@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const title = 'Page Not Found | Optimal Hard Surface Restoration';
+const description =
+  'The requested page could not be found on optimalfloorcare.com. Explore our floor restoration services, local work, or request an assessment.';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/404.html" noindex={true}>
+  <section class="bg-alabaster py-24">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <p class="eyebrow text-bronze">404 · Optimal Hard Surface Restoration</p>
+      <h1 class="font-display mt-3 text-4xl font-semibold text-basalt sm:text-5xl">
+        Let&rsquo;s find the right surface.
+      </h1>
+      <p class="mt-4 text-base text-basalt/75">
+        This page could not be found. Explore our commercial and residential restoration services, verified Northeast Ohio projects, or request an assessment.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="rounded-full bg-basalt px-5 py-3 text-sm font-semibold text-white hover:bg-mineral">Home</a>
+        <a href="/businesses/" class="rounded-full border border-basalt/20 bg-white px-5 py-3 text-sm font-semibold text-basalt">Commercial</a>
+        <a href="/residential/" class="rounded-full border border-basalt/20 bg-white px-5 py-3 text-sm font-semibold text-basalt">Residential</a>
+        <a href="/services/" class="rounded-full border border-basalt/20 bg-white px-5 py-3 text-sm font-semibold text-basalt">Services</a>
+        <a href="/estimate/" class="rounded-full bg-mineral px-5 py-3 text-sm font-semibold text-white">Request Assessment</a>
+      </div>
+      <p class="mt-6 font-mono text-sm text-basalt/70">
+        Or call <a href={SITE.phoneHref} class="font-semibold text-mineral underline">{SITE.phoneDisplay}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

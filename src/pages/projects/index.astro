@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, projects, PROJECT_MEDIA } from '../../data/site';
+
+const title = 'Verified Northeast Ohio Floor Restoration Projects | Optimal';
+const description =
+  'Inspect real completed and in-progress floor restoration projects across Akron, Beachwood, Broadview Heights, and Bath, Ohio—with honest lighting notes and surface details.';
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Projects', item: `${SITE.origin}/projects/` },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/projects/" breadcrumbs={crumbs}>
+  <section class="border-b border-basalt/10 bg-alabaster py-16 sm:py-20 architectural-grid">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-mineral">Verified Local Work</p>
+      <h1 class="font-display mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-basalt sm:text-5xl">
+        Real Northeast Ohio floors, photographed honestly.
+      </h1>
+      <p class="mt-4 max-w-2xl text-base text-basalt/75">
+        Every photograph below comes from actual residential and commercial jobs in Greater Cleveland and Akron. Tap any image to inspect full-resolution surface detail.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-2" data-pswp-gallery>
+        {projects.map((p) => {
+          const pm = PROJECT_MEDIA[p.slug];
+          return (
+            <article class="flex flex-col overflow-hidden rounded-3xl border border-basalt/10 bg-alabaster shadow-sm">
+              <a
+                href={pm.hero}
+                data-pswp-src={pm.hero}
+                data-pswp-width="1440"
+                data-pswp-height="1080"
+                class="relative block overflow-hidden bg-basalt"
+              >
+                <img
+                  src={pm.hero}
+                  alt={`${p.title} in ${p.city}, Ohio — ${p.surface}`}
+                  width="1440"
+                  height="1080"
+                  class="aspect-[16/11] w-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+                <span class="absolute left-4 top-4 rounded-full bg-basalt/85 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
+                  {p.city}, OH · {pm.audience}
+                </span>
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <p class="eyebrow text-bronze">{p.surface}</p>
+                  <h2 class="font-display mt-1.5 text-2xl font-semibold text-basalt">
+                    <a href={`/projects/${p.slug}/`} class="hover:text-mineral">{p.title}</a>
+                  </h2>
+                  <p class="mt-2.5 text-sm leading-relaxed text-basalt/75">{p.summary}</p>
+                  <p class="mt-3 text-xs italic text-basalt/55">{pm.honestNote}</p>
+                </div>
+                <div class="mt-6 flex items-center justify-between border-t border-basalt/10 pt-4 text-sm font-semibold">
+                  <a href={`/projects/${p.slug}/`} class="text-mineral hover:underline">Full case study &rarr;</a>
+                  <a href="/estimate/" class="text-basalt/75 hover:text-basalt">Request assessment</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

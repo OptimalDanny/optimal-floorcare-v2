@@ -1,0 +1,89 @@
+<form action="https://app.optimalai.systems/api/website-estimates" class="estimate-form assessment-form" data-clarity-mask="true" data-receipt-enabled="true" enctype="multipart/form-data" id="estimate-form" method="POST">
+<input name="_next" type="hidden" value="https://optimalfloorcare.com/estimate/thanks/"/>
+<input aria-hidden="true" autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text"/>
+<p aria-live="polite" class="assessment-announcement" data-step-status=""></p>
+<div class="entry-mode" role="group" aria-label="Form layout" hidden>
+<button type="button" data-entry-layout="guided" aria-pressed="true">Step by step</button>
+<button type="button" data-entry-layout="single" aria-pressed="false">Quick entry</button>
+</div>
+<ol aria-label="Assessment request steps" class="assessment-progress" data-assessment-progress="" hidden=""><li aria-current="step"><span>1</span>Your project</li><li><span>2</span>Contact &amp; photo</li><li><span>3</span>Review</li></ol>
+<p class="required-note">Fields marked * are required.</p>
+<p class="assessment-offline" data-offline-note="" hidden="" role="status">You appear to be offline. You can keep editing here; reconnect before sending. Reloading or leaving this page can lose your entries.</p>
+<fieldset class="assessment-step" data-assessment-step="0"><legend tabindex="-1">What needs work?</legend>
+<p class="field-help draft-feedback" role="status" data-draft-feedback hidden></p>
+<div class="estimate-grid"><label>Property type *<select name="propertyType" required=""><option value="">Choose a property type</option><option value="residential">Residential</option><option value="commercial">Commercial</option></select></label>
+<label>Service needed *<select name="service" required=""><option value="">Choose a service</option><option value="Hardwood Floor Refinishing &amp; Recoating">Hardwood cleaning &amp; recoat</option><option>Floor Wax &amp; Polish Removal</option><option>Natural Stone &amp; Marble Restoration</option><option>LVP, Vinyl &amp; Laminate Cleaning &amp; Coatings</option><option>Tile &amp; Grout Cleaning &amp; Sealing</option><option>Silicon-Ceramic Surface Protection</option><option data-commercial="true" value="VCT Wax Removal &amp; Protection">VCT cleaning, stripping &amp; refinishing</option><option data-commercial="true">Commercial Carpet Cleaning</option><option data-commercial="true">Unit Turnover Cleaning</option><option>Multiple Surfaces / Not Sure</option></select></label>
+<label data-commercial-field="" for="project-company" hidden="">Company / property name <span>(optional)</span><input autocomplete="organization" id="project-company" maxlength="120"/></label>
+<label for="community">Community or ZIP <span>(optional)</span><input aria-describedby="community-help" autocomplete="address-level2" id="community" maxlength="100"/></label></div>
+<p class="field-help" id="community-help">A town or ZIP is enough to check coverage. <span id="mp-visit-fee">In-home consultations are free within a 20-minute drive of Broadview Heights, Ohio. Beyond that, the consultation fee is $50. We confirm the fee before scheduling.</span></p>
+<p class="prefill-note" data-prefill-note="" hidden="">You can edit any selection before you send.</p>
+<label>What are you noticing? <span>(optional)</span><textarea maxlength="2500" name="details" rows="3"></textarea></label>
+<details class="assessment-options" data-commercial-field data-walkthrough-options hidden>
+<summary>Commercial walkthrough <span>Optional</span></summary>
+<p class="field-help">Tell us how the space is used so we can review access, timing and the care each surface may need. We’ll confirm scope and scheduling separately.</p>
+<div class="estimate-grid">
+<label>Property use<select id="walk-property"><option value="">Choose if known</option><option>Office or professional space</option><option>Retail</option><option>Medical facility</option><option>Restaurant</option><option>Apartment community</option><option>Shared lobby or corridor</option><option>Other commercial property</option></select></label>
+<label>Type of care<select id="walk-frequency"><option value="">Discuss options</option><option value="once">One-time service</option><option value="ongoing">Ongoing maintenance</option><option value="turnover">Turnover work</option><option value="unsure">Help me decide</option></select></label>
+<fieldset class="full" id="walk-surfaces"><legend>Surfaces to review</legend>
+<label><input type="checkbox" value="vct"/> VCT</label>
+<label><input type="checkbox" value="carpet"/> Carpet</label>
+<label><input type="checkbox" value="tile"/> Tile &amp; grout</label>
+<label><input type="checkbox" value="lvp"/> LVP</label>
+<label><input type="checkbox" value="marble"/> Natural stone</label>
+<label><input type="checkbox" value="hardwood"/> Hardwood</label></fieldset>
+<section class="full walk-plan" aria-labelledby="walk-title">
+<h2 id="walk-title">Plan by area</h2>
+<p class="field-help">Add a room or zone if its floor or access needs are different. A rough size is enough.</p>
+<div data-walk-rows></div>
+<button type="button" data-walk-add>Add an area</button>
+<span class="field-help" data-walk-count role="status"></span>
+<template id="walk-row">
+<fieldset class="walk-row"><legend>Area</legend>
+<div class="estimate-grid">
+<label>Area name<input maxlength="72" placeholder="Lobby or hallway" data-key="area"/></label>
+<label>Floor material<select data-key="surface"><option value="">Not sure</option><option>LVP</option><option>Commercial carpet</option><option>VCT</option><option>Tile &amp; grout</option><option>Natural stone</option><option>Hardwood</option><option>Laminate</option><option>Other</option></select></label>
+<label>Approximate sq ft<input type="number" min="0.01" max="1000000" step="any" inputmode="decimal" data-key="size"/></label>
+<label>Foot traffic<select data-key="traffic"><option value="">Not sure</option><option>Light</option><option>Moderate</option><option>Heavy</option></select></label>
+<label class="full">Condition<input maxlength="140" data-key="condition" placeholder="Dullness, wear or staining"/></label>
+<label>Access restrictions<input maxlength="110" data-key="access"/></label>
+<label>Preferred service window<input maxlength="90" data-key="timing"/></label>
+<label>Furniture or fixed equipment<input maxlength="90" data-key="obstacles"/></label>
+<label>Current maintenance<input maxlength="110" data-key="care"/></label>
+</div>
+<button type="button" data-walk-remove>Remove area</button>
+</fieldset></template>
+</section>
+<label>Areas to review<input id="walk-areas" placeholder="Lobby, offices, hallways" maxlength="160"/></label>
+<label>Operating hours<input id="walk-hours" placeholder="Weekdays, 8 am to 5 pm" maxlength="90"/></label>
+<label>Access restrictions<input id="walk-access" placeholder="Occupied areas, entry windows" maxlength="140"/></label>
+<label>Preferred frequency<input id="walk-interval" placeholder="Once a quarter, for example" maxlength="80"/></label>
+</div></details>
+<details class="assessment-options" data-context-details=""><summary>Surface, size and timing <span>Optional</span></summary><div class="estimate-grid">
+<label for="surface-material">Surface material<select id="surface-material"><option value="">Choose a material</option></select></label><label for="surface-problem">Main concern<select id="surface-problem"><option value="">Choose a concern</option></select></label>
+<label for="assessment-application">Where is it?<select id="assessment-application"><option value="">Choose if known</option><option>Floor</option><option>Entry</option><option>Tabletop</option><option>Counter</option><option>Shower</option><option>Other</option></select></label>
+<label for="approximate-area">Approximate area (sq ft)<input aria-describedby="area-field-help" id="approximate-area" inputmode="decimal" max="1000000" min="0.01" step="any" type="number"/></label>
+<label for="project-timing">Timing preference<select id="project-timing"><option value="">Choose timing</option><option value="exploring">Exploring options</option><option value="flexible">Flexible timing</option><option value="upcoming">Upcoming project</option><option value="date">Specific timing · describe below</option></select></label>
+<label for="project-access">Access considerations<select id="project-access"><option value="">Choose if relevant</option><option value="occupied">Occupied property</option><option value="vacant">Vacant property</option><option value="shared-access">Shared or coordinated access</option><option value="after-hours">Discuss work outside normal property use</option><option value="unsure">Not sure yet</option></select></label>
+<label data-commercial-field="" for="property-role" hidden="">Property context<select id="property-role"><option value="">Choose if relevant</option><option value="management">Property-management inquiry</option></select></label>
+</div><p class="field-help" id="area-field-help">An estimate is fine. Open the <a href="/floor-area-calculator/" rel="noopener" target="_blank">floor area calculator in a new tab</a> if you need it.</p></details>
+</fieldset>
+<fieldset class="assessment-step" data-assessment-step="1"><legend tabindex="-1">How can Danny reach you?</legend><div class="estimate-grid"><label>Your name *<input autocomplete="name" maxlength="100" name="name" required=""/></label><label>Preferred reply <span>(optional)</span><select id="preferred-contact"><option value="">No preference</option><option>Phone</option><option>Email</option></select></label>
+<p class="field-help full" id="reach-help">Add a phone number or email so Danny can reply. Business extensions are welcome, such as ext. 205.</p>
+<label>Phone number<input aria-describedby="reach-help" autocomplete="tel" inputmode="tel" maxlength="30" name="phone" type="tel"/></label><label>Email address<input aria-describedby="reach-help" autocomplete="email" maxlength="254" name="email" type="email"/></label></div>
+<div class="assessment-photo"><h2>Show us the surface <span>Optional</span></h2><p>One clear photo of the affected area is enough. Keep people and private details out of the frame.</p><label class="photo-picker">Choose a photo<input accept="image/jpeg,image/png,image/webp,image/heic,image/heif" aria-describedby="photo-help photo-list" name="attachment1" type="file"/></label><button class="text-link" data-camera-photo="" hidden="" type="button">Use camera on a supported device</button><p class="field-help" id="photo-help">One photo, up to 8 MB: JPG, PNG, WebP, HEIC or HEIF. HEIC/HEIF files can be attached, but may not preview in your browser or support automated analysis. Upload starts only after you confirm the request.</p><figure class="photo-preview" data-photo-preview="" hidden=""><img alt="Preview of the photo selected for this assessment"/><figcaption data-photo-preview-note=""></figcaption></figure><ul aria-live="polite" class="photo-list" id="photo-list"></ul><button class="text-link" hidden="" id="remove-photo" type="button">Remove photo</button></div>
+</fieldset>
+<section aria-labelledby="assessment-review-heading" class="assessment-step assessment-review" data-assessment-step="2" hidden=""><h2 id="assessment-review-heading" tabindex="-1">Review your request</h2><p class="step-intro">Review each detail or choose Edit before sending.</p><dl data-review-summary=""></dl><details class="assessment-options"><summary>Read the complete project notes</summary><pre data-review-notes=""></pre></details><p class="assessment-review-limit">These details request a conversation. Treatment compatibility, final scope, price and appointment timing are confirmed separately.</p></section>
+<div class="assessment-policy" data-assessment-policy=""><div data-consultation-summary=""><strong>Residential consultation terms</strong><p>In-home consultations are free within a 20-minute drive of Broadview Heights, Ohio. Outside that area, the consultation fee is $50. We confirm eligibility, any fee and the appointment separately.</p></div><div data-commercial-summary="" hidden=""><strong>Commercial assessment planning</strong><p>We discuss the assessment scope, pricing, access and scheduling with you before arranging work.</p></div><a href="#consultation-details">Consultation details ↓</a></div>
+<p aria-atomic="true" aria-live="polite" id="form-status" role="status"></p>
+<div class="assessment-recovery" data-recovery-panel="" hidden=""><h2>Keep this original request together.</h2><p data-recovery-copy=""></p><div class="assessment-recovery-actions"><button data-recover="" hidden="" type="button">Check request status</button><button data-retry-original="" hidden="" type="button">Retry this same request</button><a href="tel:+14405960091">Call 440-596-0091</a><a href="mailto:danny@optimalfloorcare.com?subject=Floor%20care%20assessment">Email Danny</a></div><p class="field-help">Email opens a draft without your form details. Leave out receipts, recovery codes and private photo links.</p><p class="field-help">Do not start another request while the outcome is uncertain. Keep this tab open. Your original details remain in memory here; sensitive details are not saved to browser storage.</p></div>
+<button type="button" class="assessment-back" data-photo-omit hidden>Remove photo and review without it</button>
+<div class="assessment-actions"><button class="assessment-back" data-assessment-back="" hidden="" type="button">Back</button><button class="cta" data-assessment-next="" hidden="" type="button">Continue to contact</button><button class="cta" disabled="" type="submit">Send assessment request</button></div>
+<p class="assessment-consent">By sending, you agree that Optimal may contact you about this request. This does not book an assessment or authorize paid work.</p>
+<div class="draft-controls" hidden data-start-over>
+<p class="field-help">This tab can remember surface choices and dimensions for a short time. Leaving or refreshing can clear names, notes, contact details and photos.</p>
+<button type="button" data-draft-reset>Start over</button>
+<div hidden data-reset-confirm><p>Clear this request, including measurements and your selected photo?</p><button type="button" data-keep>Keep editing</button> <button type="button" data-clear>Clear my request</button></div>
+</div>
+<details class="request-privacy" id="request-privacy"><summary>Your request and optional photo</summary><p>Your contact details and project information are sent to Optimal’s estimate system for review and follow-up about this request. Optional photos may be assessed using AI to assist that review.</p><p>Please leave out people, private documents, access codes, financial details and anything unrelated to the surface. You can request an estimate without a photo.</p><p>For questions about handling or deleting information, <a href="mailto:danny@optimalfloorcare.com">contact Danny</a> before sharing sensitive details.</p></details>
+<noscript><p>Use <a href="tel:+14405960091">440-596-0091</a> or <a href="mailto:danny@optimalfloorcare.com">danny@optimalfloorcare.com</a> to request an assessment, or enable JavaScript to use the guided form. Nothing has been sent.</p></noscript>
+</form>

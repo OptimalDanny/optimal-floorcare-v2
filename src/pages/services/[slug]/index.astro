@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  SITE,
+  services,
+  SERVICE_MEDIA,
+  learningGuides,
+  projects,
+  buildFaqNode,
+  type ServiceItem,
+} from '../../../data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const media = SERVICE_MEDIA[service.id];
+const canonicalPath = `/services/${service.slug}/`;
+const canonicalUrl = `${SITE.origin}${canonicalPath}`;
+const relatedGuides = learningGuides.filter((g) => g.service === service.id);
+const relatedProject = projects.find((p) => p.service === service.id);
+const otherServices = services.filter((s) => s.slug !== service.slug);
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Services', item: `${SITE.origin}/services/` },
+  { name: service.name, item: canonicalUrl },
+];
+
+const serviceSchema: Record<string, any>[] = [
+  {
+    '@type': 'Service',
+    '@id': `${canonicalUrl}#service`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    url: canonicalUrl,
+    provider: { '@id': `${SITE.origin}/#organization` },
+    areaServed: { '@type': 'Place', name: 'Greater Cleveland & Northeast Ohio' },
+  },
+  buildFaqNode(canonicalUrl, service.questions),
+];
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.description}
+  canonicalPath={canonicalPath}
+  breadcrumbs={crumbs}
+  schemaNodes={serviceSchema}
+  ogImage={`${SITE.origin}${media?.hero ?? service.photo}`}
+>
+  <!-- Hero -->
+  <section class="border-b border-basalt/10 bg-alabaster py-14 sm:py-18 architectural-grid">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-5 font-mono text-xs text-basalt/60">
+        <a href="/" class="hover:text-mineral">Home</a> / <a href="/services/" class="hover:text-mineral">Services</a> / <span class="text-basalt">{service.name}</span>
+      </nav>
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="eyebrow text-mineral">
+            {media?.audience === 'commercial'
+              ? 'Commercial Floor Care · Northeast Ohio'
+              : media?.audience === 'residential'
+                ? 'Residential Surface Care · Northeast Ohio'
+                : 'Commercial & Residential · Northeast Ohio'}
+          </p>
+          <h1 class="font-display mt-2.5 text-4xl font-semibold leading-[1.08] tracking-tight text-basalt sm:text-5xl">
+            {service.name}
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-basalt/80 sm:text-lg">{service.summary}</p>
+
+          <!-- Organic core topic pills (ensures clear service scope & SEO coverage) -->
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {service.terms.map((term) => (
+              <li class="rounded-full border border-basalt/12 bg-white px-3 py-1 text-xs font-medium capitalize text-basalt/80">
+                {term}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={media?.estimateParam ?? '/estimate/'}
+              class="rounded-full bg-basalt px-6 py-3.5 text-sm font-bold text-white hover:bg-mineral"
+            >
+              Request an Assessment &rarr;
+            </a>
+            <a
+              href={SITE.phoneHref}
+              class="rounded-full border border-basalt/20 bg-white px-5 py-3.5 font-mono text-sm font-semibold text-basalt hover:bg-limestone"
+            >
+              Call {SITE.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-3xl border border-basalt/10 bg-white shadow-xl">
+            <img
+              src={media?.hero ?? service.photo}
+              alt={service.photoAlt || `${service.name} in Greater Cleveland and Northeast Ohio`}
+              width="1440"
+              height="1080"
+              class="aspect-[4/3] w-full object-cover"
+            />
+            {media?.photoTip && (
+              <div class="border-t border-basalt/10 bg-white p-4 text-xs text-basalt/75">
+                <strong class="text-mineral">What to photograph:</strong> {media.photoTip}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems, Scope & Honest Limits -->
+  <section class="border-b border-basalt/10 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="space-y-8 lg:col-span-7">
+          <div>
+            <p class="eyebrow text-bronze">Common Surface Issues</p>
+            <h2 class="font-display mt-2 text-2xl font-semibold text-basalt sm:text-3xl">
+              What we look for before recommending treatment
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-basalt/80">{service.problems}</p>
+          </div>
+
+          <div class="rounded-3xl border border-basalt/10 bg-alabaster p-6 sm:p-7">
+            <p class="eyebrow text-mineral">Realistic Scope &amp; Limitations</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-basalt/80 sm:text-base">{service.scope}</p>
+          </div>
+
+          <div>
+            <p class="eyebrow text-bronze">Step-by-Step Process</p>
+            <h2 class="font-display mt-2 text-2xl font-semibold text-basalt">How we approach {service.name.toLowerCase()}</h2>
+            <ol class="mt-4 space-y-3">
+              {service.steps.map((step, i) => (
+                <li class="flex items-start gap-3.5 rounded-2xl border border-basalt/10 bg-alabaster p-4">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-basalt font-mono text-xs font-bold text-white">
+                    0{i + 1}
+                  </span>
+                  <span class="text-sm leading-relaxed text-basalt/85">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <!-- Sidebar: Project Proof, Related Guides & Quick Links -->
+        <aside class="space-y-6 lg:col-span-5">
+          {relatedProject && (
+            <div class="overflow-hidden rounded-3xl border border-basalt/10 bg-alabaster">
+              <img
+                src={relatedProject.preview}
+                alt={`${relatedProject.title} in ${relatedProject.city}, Ohio`}
+                width="960"
+                height="640"
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover"
+              />
+              <div class="p-6">
+                <p class="eyebrow text-mineral">Verified Local Example · {relatedProject.city}, OH</p>
+                <h3 class="font-display mt-1.5 text-xl font-semibold text-basalt">{relatedProject.title}</h3>
+                <p class="mt-2 text-sm text-basalt/75">{relatedProject.summary}</p>
+                <a
+                  href={`/projects/${relatedProject.slug}/`}
+                  class="mt-4 inline-block text-sm font-semibold text-mineral underline underline-offset-4"
+                >
+                  Inspect project case study &rarr;
+                </a>
+              </div>
+            </div>
+          )}
+
+          {relatedGuides.length > 0 && (
+            <div class="rounded-3xl border border-basalt/10 bg-white p-6 shadow-xs">
+              <p class="eyebrow text-bronze">Related Learning Guides</p>
+              <ul class="mt-4 space-y-3">
+                {relatedGuides.map((g) => (
+                  <li>
+                    <a href={`/learn/${g.slug}/`} class="block rounded-xl border border-basalt/8 bg-alabaster p-3.5 hover:border-mineral/40">
+                      <span class="block text-sm font-bold text-basalt">{g.title}</span>
+                      <span class="mt-1 block text-xs text-basalt/65 line-clamp-2">{g.answer}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="rounded-3xl bg-basalt p-6 text-white">
+            <p class="eyebrow text-bronze-light">Ready to Scope Your Floor?</p>
+            <p class="mt-2 text-sm text-white/80">
+              Share one clear daylight photo or schedule a walkthrough. We confirm compatibility and exact pricing before any work starts.
+            </p>
+            <a
+              href={media?.estimateParam ?? '/estimate/'}
+              class="mt-5 inline-flex rounded-full bg-bronze-light px-5 py-2.5 text-sm font-bold text-basalt hover:bg-white"
+            >
+              Start Assessment Request &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visible FAQs (Matches FAQPage JSON-LD Verbatim) -->
+  <section class="border-b border-basalt/10 bg-alabaster py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-mineral">Frequently Asked Questions</p>
+      <h2 class="font-display mt-2 text-3xl font-semibold text-basalt">
+        Common questions about {service.name.toLowerCase()}
+      </h2>
+      <div class="mt-8 space-y-4">
+        {service.questions.map(([q, a]) => (
+          <details open class="rounded-2xl border border-basalt/10 bg-white p-5">
+            <summary class="cursor-pointer text-base font-bold text-basalt">{q}</summary>
+            <p class="mt-3 text-sm leading-relaxed text-basalt/75">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Other Services -->
+  <section class="bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-bronze">Other Surfaces We Restore</p>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        {otherServices.map((s) => (
+          <a
+            href={`/services/${s.slug}/`}
+            class="rounded-full border border-basalt/15 bg-alabaster px-4 py-2 text-sm font-semibold text-basalt hover:border-mineral hover:bg-mineral hover:text-white"
+          >
+            {s.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

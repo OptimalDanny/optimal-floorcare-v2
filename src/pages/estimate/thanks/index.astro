@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'Estimate Request Submitted | Optimal Hard Surface Restoration';
+const description =
+  'Thank you for contacting Optimal Hard Surface Restoration. Your floor assessment request has been received.';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/estimate/thanks/" noindex={true}>
+  <section class="bg-alabaster py-24">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <p class="eyebrow text-mineral">Request Received</p>
+      <h1 class="font-display mt-3 text-4xl font-semibold text-basalt sm:text-5xl">
+        Your Request Has Been Submitted
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-basalt/75">
+        Thank you for reaching out to Optimal Hard Surface Restoration. Danny will review your surface details and follow up to discuss compatibility, scope, and scheduling.
+      </p>
+      <p class="mt-3 text-sm text-basalt/70">
+        Need to add details right away? Call <a href={SITE.phoneHref} class="font-mono font-bold text-mineral underline">{SITE.phoneDisplay}</a> or email <a href={SITE.emailHref} class="font-semibold text-mineral underline">{SITE.email}</a>.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="rounded-full bg-basalt px-6 py-3 text-sm font-semibold text-white hover:bg-mineral">
+          Back to Home
+        </a>
+        <a href="/learn/" class="rounded-full border border-basalt/20 bg-white px-5 py-3 text-sm font-semibold text-basalt hover:bg-limestone">
+          Read Surface Care Guides
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

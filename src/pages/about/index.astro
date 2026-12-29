@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'Our Surface-Care Approach | Optimal Hard Surface Restoration';
+const description =
+  'How Optimal Hard Surface Restoration approaches residential and commercial floor assessments, surface compatibility, realistic limits, and aftercare in Northeast Ohio.';
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'About', item: `${SITE.origin}/about/` },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/about/" breadcrumbs={crumbs}>
+  <section class="border-b border-basalt/10 bg-alabaster py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-mineral">About Optimal · Operated by {SITE.legalName}</p>
+      <h1 class="font-display mt-3 text-4xl font-semibold tracking-tight text-basalt sm:text-5xl">
+        Care planned around your surface.
+      </h1>
+      <p class="mt-5 text-base leading-relaxed text-basalt/80 sm:text-lg">
+        Optimal Hard Surface Restoration serves commercial facilities and homeowners across Greater Cleveland and Northeast Ohio. Our focus is straightforward: identify the exact material and finish condition first, explain what can realistically be restored, and apply compatible processes without shortcuts.
+      </p>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        <div class="rounded-3xl border border-basalt/10 bg-white p-6">
+          <h2 class="font-display text-xl font-semibold text-basalt">No guesswork coatings</h2>
+          <p class="mt-2 text-sm leading-relaxed text-basalt/75">
+            Adding polish or urethane over unknown residue causes peeling and cloudiness. We check cleaning history, finish compatibility, and surface wear before recommending recoating or protection.
+          </p>
+        </div>
+        <div class="rounded-3xl border border-basalt/10 bg-white p-6">
+          <h2 class="font-display text-xl font-semibold text-basalt">Honest boundaries</h2>
+          <p class="mt-2 text-sm leading-relaxed text-basalt/75">
+            If a hardwood floor needs full sanding instead of a screen-and-recoat, or a shower has cracked tile and loose joints instead of soiled grout, we tell you upfront so you don&rsquo;t waste money.
+          </p>
+        </div>
+        <div class="rounded-3xl border border-basalt/10 bg-white p-6">
+          <h2 class="font-display text-xl font-semibold text-basalt">Commercial &amp; residential clarity</h2>
+          <p class="mt-2 text-sm leading-relaxed text-basalt/75">
+            Commercial sites require off-hours scheduling, dry-time discipline, and predictable maintenance cycles. Homes require low-disruption prep and plain-English aftercare.
+          </p>
+        </div>
+        <div class="rounded-3xl border border-basalt/10 bg-white p-6">
+          <h2 class="font-display text-xl font-semibold text-basalt">Direct communication</h2>
+          <p class="mt-2 text-sm leading-relaxed text-basalt/75">
+            Reach Danny directly at <a href={SITE.phoneHref} class="font-semibold text-mineral underline">{SITE.phoneDisplay}</a> or <a href={SITE.emailHref} class="font-semibold text-mineral underline">{SITE.email}</a>, or start with a daylight floor photo online.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/estimate/" class="rounded-full bg-basalt px-6 py-3 text-sm font-semibold text-white hover:bg-mineral">
+          Request an Assessment &rarr;
+        </a>
+        <a href="/projects/" class="rounded-full border border-basalt/20 bg-white px-5 py-3 text-sm font-semibold text-basalt hover:bg-limestone">
+          See Verified Work
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

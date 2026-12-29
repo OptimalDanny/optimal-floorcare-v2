@@ -1,0 +1,50 @@
+{
+  "general": {
+    "title": "Request a Floor Restoration Estimate | Optimal",
+    "description": "Tell Optimal about your floors, surface condition and Northeast Ohio property. Request an assessment for cleaning, restoration or compatible protection."
+  },
+  "commercial": {
+    "title": "Commercial Floor Care Estimate | Optimal",
+    "description": "Plan floor care for your Northeast Ohio business or managed property. Share surface types, access requirements and timing to request a commercial assessment."
+  },
+  "commercial-carpet-cleaning": {
+    "title": "Commercial Carpet Cleaning Estimate | Optimal",
+    "description": "Request carpet cleaning for offices, common areas or managed properties in Northeast Ohio. Tell us about the carpet, occupied areas and access needs."
+  },
+  "commercial-vct-floor-scrubbing-recoating": {
+    "title": "Commercial VCT Floor Care Estimate | Optimal",
+    "description": "Ask about VCT scrub-and-recoat or stripping and refinishing in Northeast Ohio. Describe the existing finish, floor wear and access for a scoped estimate."
+  },
+  "commercial:natural-stone-marble-restoration": {
+    "title": "Commercial Stone Restoration Estimate | Optimal",
+    "description": "Arrange an assessment of marble or natural stone at your commercial property. Share dullness, etching or wear concerns, foot traffic and access requirements."
+  },
+  "commercial:tile-grout-cleaning-color-sealing": {
+    "title": "Commercial Tile & Grout Care Estimate | Optimal",
+    "description": "Discuss tile and grout cleaning and suitable sealing for your Northeast Ohio facility. Describe the surface condition, affected areas and scheduling needs."
+  },
+  "turnover": {
+    "title": "Apartment Turnover Cleaning Estimate | Optimal",
+    "description": "Request apartment turnover cleaning in Northeast Ohio. Tell us the unit's condition, tasks to be agreed and required completion date so we can scope the work."
+  },
+  "hardwood-floor-refinishing": {
+    "title": "Hardwood Floor Restoration Estimate | Optimal",
+    "description": "Describe dull hardwood, surface wear or polish buildup. Request a Northeast Ohio assessment to discuss cleaning, compatible recoating and treatment options."
+  },
+  "lvp-lvt-laminate-cleaning-protection": {
+    "title": "LVP & Laminate Floor Care Estimate | Optimal",
+    "description": "Get help assessing residue, cloudiness or soil on LVP, vinyl and laminate floors. Share the material and condition for a Northeast Ohio floor-care estimate."
+  },
+  "natural-stone-marble-restoration": {
+    "title": "Natural Stone & Marble Restoration Estimate | Optimal",
+    "description": "Tell us about etched, dull or worn marble and natural stone. Request an assessment of suitable restoration and care for your Northeast Ohio property."
+  },
+  "tile-grout-cleaning-color-sealing": {
+    "title": "Tile & Grout Cleaning Estimate | Optimal",
+    "description": "Request an assessment for embedded tile soil or uneven grout appearance. Explore cleaning and compatible sealing options for your Northeast Ohio home."
+  },
+  "floor-wax-polish-removal": {
+    "title": "Floor Wax & Polish Removal Estimate | Optimal",
+    "description": "Share details of cloudy floors or accumulated polish. Ask Optimal to assess the surface and buildup before recommending a suitable removal method."
+  }
+}

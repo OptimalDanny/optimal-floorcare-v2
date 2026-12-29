@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  SITE,
+  learningGuides,
+  getServiceById,
+  getProjectBySlug,
+  SERVICE_MEDIA,
+  PROJECT_MEDIA,
+  type LearningGuide,
+} from '../../../data/site';
+
+export function getStaticPaths() {
+  return learningGuides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: LearningGuide;
+}
+
+const { guide } = Astro.props;
+const canonicalPath = `/learn/${guide.slug}/`;
+const canonicalUrl = `${SITE.origin}${canonicalPath}`;
+const service = getServiceById(guide.service);
+const serviceMedia = service ? SERVICE_MEDIA[service.id] : undefined;
+const project = guide.project ? getProjectBySlug(guide.project) : undefined;
+const projectMedia = project ? PROJECT_MEDIA[project.slug] : undefined;
+const relatedGuides = (guide.related ?? [])
+  .map((s) => learningGuides.find((g) => g.slug === s))
+  .filter(Boolean) as LearningGuide[];
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Learning Center', item: `${SITE.origin}/learn/` },
+  { name: guide.title, item: canonicalUrl },
+];
+
+const articleSchema = [
+  {
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    headline: guide.title,
+    description: guide.description,
+    url: canonicalUrl,
+    dateModified: guide.updated || '2026-12-27',
+    author: { '@id': `${SITE.origin}/#organization` },
+    publisher: { '@id': `${SITE.origin}/#organization` },
+    mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+  },
+];
+
+const title = `${guide.title} | Optimal Hard Surface Restoration`;
+---
+
+<BaseLayout
+  title={title}
+  description={guide.description}
+  canonicalPath={canonicalPath}
+  breadcrumbs={crumbs}
+  schemaNodes={articleSchema}
+  ogImage={projectMedia ? `${SITE.origin}${projectMedia.hero}` : SITE.defaultOgImage}
+>
+  <article class="bg-alabaster py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-5 font-mono text-xs text-basalt/60">
+        <a href="/" class="hover:text-mineral">Home</a> / <a href="/learn/" class="hover:text-mineral">Learning Center</a> / <span class="text-basalt">{guide.category}</span>
+      </nav>
+
+      <p class="eyebrow text-mineral">{guide.category} Guide · Greater Cleveland &amp; Northeast Ohio</p>
+      <h1 class="font-display mt-2.5 text-3xl font-semibold leading-[1.1] tracking-tight text-basalt sm:text-5xl">
+        {guide.title}
+      </h1>
+
+      <!-- Answer-First Summary Box (Built for Human Clarity + AI Search Grounding) -->
+      <div class="mt-7 rounded-3xl border-2 border-mineral/25 bg-white p-6 shadow-sm sm:p-7">
+        <p class="eyebrow text-mineral">Short Answer</p>
+        <p class="mt-2 text-base font-medium leading-relaxed text-basalt sm:text-lg">
+          {guide.answer}
+        </p>
+      </div>
+
+      <!-- Verified Matching Project Photo (ONLY when authentic match exists in learning.json) -->
+      {project && projectMedia && (
+        <figure class="mt-8 overflow-hidden rounded-3xl border border-basalt/10 bg-white shadow-sm">
+          <img
+            src={projectMedia.hero}
+            alt={`${project.title} in ${project.city}, Ohio`}
+            width="1440"
+            height="1080"
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover"
+          />
+          <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-basalt/10 p-4 text-xs text-basalt/70">
+            <span>Verified Northeast Ohio example: <strong class="text-basalt">{project.title} ({project.city}, OH)</strong></span>
+            <a href={`/projects/${project.slug}/`} class="font-semibold text-mineral underline">Inspect project &rarr;</a>
+          </figcaption>
+        </figure>
+      )}
+
+      <!-- Guide Sections -->
+      <div class="mt-10 space-y-8 rounded-3xl border border-basalt/10 bg-white p-7 sm:p-10">
+        {guide.sections.map((sec) => (
+          <section>
+            <h2 class="font-display text-2xl font-semibold text-basalt">{sec.heading}</h2>
+            <p class="mt-3 text-base leading-relaxed text-basalt/80">{sec.text}</p>
+          </section>
+        ))}
+
+        {/* Optional Comparison Table */}
+        {guide.comparison && guide.comparison.headers && guide.comparison.rows && (
+          <section class="pt-2">
+            <h2 class="font-display text-2xl font-semibold text-basalt">Side-by-side comparison</h2>
+            <div class="mt-4 overflow-x-auto rounded-2xl border border-basalt/10">
+              <table class="w-full border-collapse text-left text-sm">
+                <thead class="bg-basalt text-white">
+                  <tr>
+                    {guide.comparison.headers.map((h: string) => (
+                      <th class="px-4 py-3 font-semibold">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-basalt/10 bg-alabaster/40">
+                  {guide.comparison.rows.map((row: string[]) => (
+                    <tr>
+                      {row.map((cell: string, ci: number) => (
+                        <td class:list={['px-4 py-3 align-top', ci === 0 ? 'font-semibold text-basalt' : 'text-basalt/80']}>
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {/* Optional Checklist */}
+        {guide.checklist && guide.checklist.length > 0 && (
+          <section class="rounded-2xl border border-mineral/20 bg-mineral/5 p-6">
+            <p class="eyebrow text-mineral">What to Check Before an Assessment</p>
+            <ul class="mt-3 space-y-2 text-sm text-basalt/85">
+              {guide.checklist.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-mineral"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Optional Reference Sources */}
+        {guide.sources && guide.sources.length > 0 && (
+          <section class="border-t border-basalt/10 pt-6">
+            <p class="eyebrow text-basalt/60">Technical References</p>
+            <ul class="mt-3 space-y-1.5 text-xs text-basalt/75">
+              {guide.sources.map((src: any) => {
+                const label = Array.isArray(src) ? src[0] : src.label || src;
+                const url = Array.isArray(src) ? src[1] : src.url;
+                return (
+                  <li>
+                    {url ? (
+                      <a href={url} rel="noopener noreferrer" target="_blank" class="underline hover:text-mineral">
+                        {label}
+                      </a>
+                    ) : (
+                      <span>{label}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <!-- Contextual Service CTA -->
+      <div class="mt-8 rounded-3xl bg-basalt p-7 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div>
+          <p class="eyebrow text-bronze-light">Need a Specific Look at Your Floor?</p>
+          <p class="mt-1.5 text-sm text-white/80">
+            Send a daylight photo and tell us what you&rsquo;ve noticed. We&rsquo;ll confirm compatibility and options before scheduling.
+          </p>
+        </div>
+        <div class="mt-5 flex shrink-0 flex-wrap gap-3 sm:mt-0">
+          <a
+            href={serviceMedia?.estimateParam ?? '/estimate/'}
+            class="rounded-full bg-bronze-light px-5 py-2.5 text-xs font-bold text-basalt hover:bg-white"
+          >
+            Request Assessment &rarr;
+          </a>
+          {service && (
+            <a
+              href={`/services/${service.slug}/`}
+              class="rounded-full border border-white/25 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10"
+            >
+              {service.name}
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* Related Guides */}
+      {relatedGuides.length > 0 && (
+        <section class="mt-12">
+          <p class="eyebrow text-bronze">Related Questions</p>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            {relatedGuides.map((rg) => (
+              <a href={`/learn/${rg.slug}/`} class="rounded-2xl border border-basalt/10 bg-white p-5 hover:border-mineral/40">
+                <span class="eyebrow text-[10px] text-mineral">{rg.category}</span>
+                <h2 class="mt-1 text-base font-bold text-basalt">{rg.title}</h2>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import estimateFormHtml from '../../data/estimate-form.html?raw';
+import consultationDetailsHtml from '../../data/consultation-details.html?raw';
+
+const title = 'Request a Floor Restoration Estimate | Optimal';
+const description =
+  'Tell Optimal about your floors, surface condition and Northeast Ohio property. Request an assessment for cleaning, restoration or compatible protection.';
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Request an Assessment', item: `${SITE.origin}/estimate/` },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/estimate/" breadcrumbs={crumbs}>
+  <section class="border-b border-basalt/10 bg-alabaster py-12 sm:py-16 architectural-grid">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="eyebrow text-mineral">Commercial Walkthroughs &amp; Residential Assessments</p>
+        <h1 class="font-display mt-2.5 text-4xl font-semibold tracking-tight text-basalt sm:text-5xl">
+          Request an assessment
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-basalt/75">
+          Share your property type, surface condition, and an optional daylight floor photograph. Everything submits securely to Optimal&rsquo;s intake system so Danny can review your floor before scheduling.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <!-- Main Preserved Live Intake Form Contract -->
+        <div class="estimate-shell rounded-3xl border border-basalt/10 bg-white p-5 shadow-lg sm:p-8 lg:col-span-8">
+          <Fragment set:html={estimateFormHtml} />
+        </div>
+
+        <!-- Coaching & Direct Contact Sidebar -->
+        <aside class="space-y-5 lg:col-span-4">
+          <div class="rounded-3xl bg-basalt p-6 text-white">
+            <p class="eyebrow text-bronze-light">Direct Line</p>
+            <p class="mt-2 text-sm text-white/80">Prefer to talk through a commercial site or quick residential question first?</p>
+            <p class="mt-4">
+              <a href={SITE.phoneHref} class="font-mono text-xl font-bold text-bronze-light hover:text-white">
+                {SITE.phoneDisplay}
+              </a>
+            </p>
+            <p class="mt-1 text-xs text-white/70">
+              <a href={SITE.emailHref} class="underline hover:text-white">{SITE.email}</a>
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-basalt/10 bg-white p-6">
+            <p class="eyebrow text-mineral">Photo Tips for Faster Scoping</p>
+            <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-basalt/75">
+              <li>&bull; <strong>Use daylight:</strong> Stand slightly angled toward a window so dullness, polish haze, or etching shows clearly.</li>
+              <li>&bull; <strong>Show context:</strong> Include a worn traffic lane next to a less-used edge or neighboring board.</li>
+              <li>&bull; <strong>Name past products:</strong> Mentioning Mop &amp; Glo, Rejuvenate, vinegar, or commercial finishes helps us check compatibility immediately.</li>
+            </ul>
+          </div>
+
+          <div id="consultation-details" class="rounded-3xl border border-basalt/10 bg-limestone/60 p-6 text-xs leading-relaxed text-basalt/80">
+            <p class="eyebrow text-bronze">Consultation Terms</p>
+            {consultationDetailsHtml ? (
+              <div class="mt-2 space-y-2 prose prose-xs max-w-none" set:html={consultationDetailsHtml.replace(/id=["']consultation-details["']/g, '')} />
+            ) : (
+              <p class="mt-2">{SITE.consultationRadiusNote}</p>
+            )}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preserved Live Lead Intake & Draft Scripts -->
+  <script is:inline defer src="/assessment-draft.js"></script>
+  <script is:inline defer src="/estimate.js?v=contact-3"></script>
+</BaseLayout>

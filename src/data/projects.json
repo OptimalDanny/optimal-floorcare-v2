@@ -1,0 +1,50 @@
+[
+  {
+    "anchor": "project-screen-recoat-akron",
+    "slug": "hardwood-screen-recoat-akron-ohio",
+    "city": "Akron",
+    "surface": "Hardwood",
+    "service": "service-hardwood",
+    "area": null,
+    "title": "Hardwood Screen & Recoat",
+    "summary": "After removal of the old floor covering revealed dull hardwood and adhesive residue, the floor was cleaned, prepared, screened and given a fresh protective finish\u2014preserving the original wood.",
+    "photo": "/assets/projects/screen-recoat-akron.jpeg",
+    "preview": "/assets/projects/screen-recoat-akron-preview.jpg"
+  },
+  {
+    "anchor": "project-lvp-cleaning-beachwood",
+    "slug": "lvp-cleaning-beachwood-ohio",
+    "city": "Beachwood",
+    "surface": "Luxury Vinyl Plank (LVP)",
+    "service": "service-vinyl",
+    "area": "beachwood-ohio",
+    "title": "LVP Cleaning",
+    "summary": "Embedded soil and uneven dullness were addressed with thorough cleaning and a compatible coating to help simplify routine maintenance.",
+    "photo": "/assets/projects/lvp-cleaning-beachwood.jpeg",
+    "preview": "/assets/projects/lvp-cleaning-beachwood.jpeg"
+  },
+  {
+    "anchor": "project-marble-table-broadview-heights",
+    "slug": "marble-table-restoration-broadview-heights-ohio",
+    "city": "Broadview Heights",
+    "surface": "Marble",
+    "service": "service-stone",
+    "area": "broadview-heights-ohio",
+    "title": "Marble Table Restoration",
+    "summary": "Cleaning, preparation, reduction of visible etching and a ceramic surface coating created a more even appearance and easier-to-maintain finish.",
+    "photo": "/assets/projects/marble-table-broadview-heights.png",
+    "preview": "/assets/projects/marble-table-broadview-heights.png"
+  },
+  {
+    "anchor": "project-natural-stone-protection-bath",
+    "slug": "natural-stone-protection-bath-ohio",
+    "city": "Bath",
+    "surface": "Natural Stone",
+    "service": "service-stone",
+    "area": "bath-ohio",
+    "title": "Natural Stone Cleaning & Protection",
+    "summary": "Natural stone floor care with a compatible silicon-ceramic protective treatment.",
+    "photo": "/assets/projects/natural-stone-protection-bath.jpeg",
+    "preview": "/assets/projects/natural-stone-protection-bath.jpeg"
+  }
+]

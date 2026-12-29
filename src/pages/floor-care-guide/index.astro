@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'What Does My Floor Need? Interactive Surface Diagnostic | Optimal';
+const description =
+  'Match your floor material and what you are seeing—dullness, polish buildup, dark grout, marble etching, or VCT wear—to realistic restoration options in Northeast Ohio.';
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Floor Care Guide', item: `${SITE.origin}/floor-care-guide/` },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/floor-care-guide/" breadcrumbs={crumbs}>
+  <section class="bg-alabaster py-14 sm:py-20 architectural-grid">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-mineral">Interactive Surface Diagnostic</p>
+      <h1 class="font-display mt-2.5 text-4xl font-semibold tracking-tight text-basalt sm:text-5xl">
+        What does my floor need?
+      </h1>
+      <p class="mt-3 text-base text-basalt/75">
+        Pick your floor material and the primary symptom below. You&rsquo;ll get a plain-English likely path, what to avoid adding, and a prefilled link straight to an assessment.
+      </p>
+
+      <div class="mt-8 rounded-3xl border border-basalt/10 bg-white p-6 shadow-sm sm:p-8">
+        <div>
+          <p class="eyebrow text-bronze">Step 1 · Select Your Surface</p>
+          <div id="diag-surfaces" class="mt-3 flex flex-wrap gap-2">
+            {[
+              ['hardwood', 'Hardwood'],
+              ['stone', 'Marble & Natural Stone'],
+              ['tile', 'Tile & Grout'],
+              ['lvp', 'LVP / Vinyl / Laminate'],
+              ['vct', 'Commercial VCT'],
+              ['carpet', 'Commercial Carpet'],
+            ].map(([key, label], i) => (
+              <button
+                type="button"
+                data-diag-surface={key}
+                class:list={[
+                  'diag-surf-btn rounded-full border px-4 py-2 text-sm font-semibold cursor-pointer transition-all',
+                  i === 0 ? 'border-basalt bg-basalt text-white' : 'border-basalt/15 bg-alabaster text-basalt hover:border-basalt/40',
+                ]}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-7">
+          <p class="eyebrow text-bronze">Step 2 · What Are You Noticing?</p>
+          <div id="diag-symptoms" class="mt-3 grid gap-2.5 sm:grid-cols-2"></div>
+        </div>
+
+        <!-- Live Result Card -->
+        <div id="diag-result" class="mt-8 rounded-2xl border border-mineral/25 bg-alabaster p-6">
+          <p class="eyebrow text-mineral" id="diag-res-tag">Recommended Starting Path</p>
+          <h2 class="font-display mt-1.5 text-2xl font-semibold text-basalt" id="diag-res-title">
+            Hardwood Cleaning &amp; Screen-and-Recoat Assessment
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-basalt/80" id="diag-res-body"></p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 text-xs">
+            <div class="rounded-xl bg-white p-3.5 border border-basalt/10">
+              <strong class="text-bronze block uppercase font-mono text-[10px] tracking-wider">Hold Off On</strong>
+              <p class="mt-1 text-basalt/75" id="diag-res-avoid"></p>
+            </div>
+            <div class="rounded-xl bg-white p-3.5 border border-basalt/10">
+              <strong class="text-mineral block uppercase font-mono text-[10px] tracking-wider">What to Photograph</strong>
+              <p class="mt-1 text-basalt/75" id="diag-res-photo"></p>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a id="diag-res-cta" href="/estimate/" class="rounded-full bg-basalt px-5 py-3 text-sm font-bold text-white hover:bg-mineral">
+              Start Prefilled Assessment &rarr;
+            </a>
+            <a id="diag-res-guide" href="/services/hardwood-floor-refinishing/" class="rounded-full border border-basalt/20 bg-white px-4 py-3 text-sm font-semibold text-basalt hover:bg-limestone">
+              Read Service Guide
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    type Option = {
+      label: string;
+      title: string;
+      body: string;
+      avoid: string;
+      photo: string;
+      estimateUrl: string;
+      guideUrl: string;
+    };
+
+    const DATA: Record<string, Option[]> = {
+      hardwood: [
+        {
+          label: 'Dull traffic lanes & light surface scuffs',
+          title: 'Hardwood Cleaning & Screen-and-Recoat',
+          body: 'If the stain color is still intact and scratches sit in the topcoat rather than bare wood, deep cleaning followed by light abrasion and a compatible polyurethane coat often restores an even sheen without full sanding.',
+          avoid: 'Avoid Mop & Glo, Quick Shine, Rejuvenate, or oil soaps—they leave residue that interferes with finish adhesion.',
+          photo: 'Photograph a worn traffic lane alongside a less-used board in natural window light.',
+          estimateUrl: '/estimate/?property=residential&service=hardwood-floor-refinishing&material=hardwood',
+          guideUrl: '/services/hardwood-floor-refinishing/',
+        },
+        {
+          label: 'Cloudy film, white hazy spots, or peeling shine',
+          title: 'Floor Wax & Acrylic Polish Removal',
+          body: 'Hazy, gummy, or peeling glare on wood usually points to store-bought acrylic shine products or wax buildup. Removing the contaminant comes first; then we evaluate whether the finish underneath is sound or ready for a recoat.',
+          avoid: 'Do not layer another polish on top to hide the haze—it makes removal significantly harder.',
+          photo: 'Capture window glare across the cloudy area and list any shine products used previously.',
+          estimateUrl: '/estimate/?property=residential&service=floor-wax-polish-removal&material=hardwood',
+          guideUrl: '/services/floor-wax-polish-removal/',
+        },
+      ],
+      stone: [
+        {
+          label: 'Dull ring marks or matte spots on marble/limestone',
+          title: 'Natural Stone Etch Reduction, Honing & Protection',
+          body: 'Acidic spills (citrus, coffee, wine, vinegar cleaners) physically etch calcite-based stone like marble and travertine. Cleaning alone cannot remove etching—controlled honing/polishing and compatible protection restore an even look.',
+          avoid: 'Stop using vinegar, bathroom descalers, or acidic all-purpose sprays on marble or travertine.',
+          photo: 'Take a photo with window light raking across the dull mark so the sheen change is visible.',
+          estimateUrl: '/estimate/?service=natural-stone-marble-restoration&material=stone',
+          guideUrl: '/services/natural-stone-marble-restoration/',
+        },
+        {
+          label: 'Tracked entry grit & uneven stone sheen',
+          title: 'Natural Stone Deep Cleaning & Compatible Protection',
+          body: 'Entryway grit abrades natural stone over time. We identify the stone type and existing sealer before deep cleaning and applying a compatible protective treatment.',
+          avoid: 'Avoid generic acrylic floor waxes that trap dirt and yellow on natural stone.',
+          photo: 'Show both the worn entry path and an adjacent protected stone tile in the same shot.',
+          estimateUrl: '/estimate/?service=natural-stone-marble-restoration&material=stone',
+          guideUrl: '/services/natural-stone-marble-restoration/',
+        },
+      ],
+      tile: [
+        {
+          label: 'Dark grout lines that stay dark after mopping',
+          title: 'Tile & Grout Deep Cleaning + Sealing / Color Sealing',
+          body: 'Mopping pushes soiled water into porous cement grout joints. Rotary deep cleaning extracts embedded soil; if discoloration is permanent on sound grout, uniform color sealing can restore a consistent tone.',
+          avoid: 'Avoid bleach/acid scrubbing that erodes grout sand or weakens sound joints.',
+          photo: 'Send one close-up of the grout joints and one wider room shot comparing traffic lanes to perimeter tiles.',
+          estimateUrl: '/estimate/?service=tile-grout-cleaning-color-sealing&material=tile',
+          guideUrl: '/services/tile-grout-cleaning-color-sealing/',
+        },
+        {
+          label: 'Cracked grout, loose tile, or shower moisture issues',
+          title: 'Structural & Tile Repair Check Needed First',
+          body: 'Deep cleaning and sealing refresh sound tile and grout, but they cannot fix moving tiles, cracked joints, or active water leaks. We can inspect and tell you plainly what needs repair before cleaning.',
+          avoid: 'Do not seal over wet or actively failing shower joints.',
+          photo: 'Photograph the cracked joint or loose tile close up and mention any moisture history.',
+          estimateUrl: '/estimate/?service=tile-grout-cleaning-color-sealing&material=tile',
+          guideUrl: '/services/tile-grout-cleaning-color-sealing/',
+        },
+      ],
+      lvp: [
+        {
+          label: 'Hazy film, footprints, or dull traffic paths on LVP/laminate',
+          title: 'LVP / LVT Deep Cleaning & Compatible Protection',
+          body: 'Embedded soil inside textured plank embossing—or old shine products—makes luxury vinyl look permanently dirty. Material-safe deep cleaning clears the texture; protective coatings are only recommended when compatible with the factory wear layer.',
+          avoid: 'Avoid steam mops and unverified shine coatings that peel on low-surface-energy vinyl.',
+          photo: 'Show a main traffic corridor in daylight and note which floor cleaners have been used.',
+          estimateUrl: '/estimate/?service=lvp-lvt-laminate-cleaning-protection&material=lvp',
+          guideUrl: '/services/lvp-lvt-laminate-cleaning-protection/',
+        },
+      ],
+      vct: [
+        {
+          label: 'Scuffed commercial corridors with mostly intact finish',
+          title: 'Commercial VCT Scrub-and-Recoat Maintenance',
+          body: 'When the underlying VCT finish is still sound and clean-colored, deep scrubbing and applying fresh compatible finish coats restores uniform gloss faster and more economically than a full strip.',
+          avoid: 'Do not let traffic wear completely through to bare tile before scheduling maintenance.',
+          photo: 'Photograph main corridors plus an edge/corner near baseboards and share your operating hours.',
+          estimateUrl: '/estimate/?property=commercial&service=commercial-vct-floor-scrubbing-recoating',
+          guideUrl: '/services/commercial-vct-floor-scrubbing-recoating/',
+        },
+        {
+          label: 'Yellowed buildup, flaking edges, or dark embedded soil',
+          title: 'Full Commercial VCT Strip & Refinish',
+          body: 'Heavy yellowed buildup, peeling wax, or ground-in winter salt sealed under old coats requires stripping down to clean tile and rebuilding fresh protective finish coats.',
+          avoid: 'Avoid recoating over dark, embedded soil—it locks discoloration under new finish.',
+          photo: 'Show yellowed corners, doorway transitions, and approximate total square footage.',
+          estimateUrl: '/estimate/?property=commercial&service=commercial-vct-floor-scrubbing-recoating',
+          guideUrl: '/services/commercial-vct-floor-scrubbing-recoating/',
+        },
+      ],
+      carpet: [
+        {
+          label: 'Traffic lanes in offices, hallways, or commercial suites',
+          title: 'Commercial Carpet Cleaning & Interim Maintenance',
+          body: 'Depending on carpet tile construction, soil load, and reopening time, we match either fast-drying low-moisture maintenance or hot-water extraction around your building hours.',
+          avoid: 'Avoid high-residue spotters that attract rapid re-soiling in pivot lanes.',
+          photo: 'Show entrance walk-off zones, desk chair areas, and tell us when staff return.',
+          estimateUrl: '/estimate/?property=commercial&service=commercial-carpet-cleaning',
+          guideUrl: '/services/commercial-carpet-cleaning/',
+        },
+      ],
+    };
+
+    let currentSurface = 'hardwood';
+    let currentIdx = 0;
+
+    const symWrap = document.getElementById('diag-symptoms')!;
+    const resTitle = document.getElementById('diag-res-title')!;
+    const resBody = document.getElementById('diag-res-body')!;
+    const resAvoid = document.getElementById('diag-res-avoid')!;
+    const resPhoto = document.getElementById('diag-res-photo')!;
+    const resCta = document.getElementById('diag-res-cta') as HTMLAnchorElement;
+    const resGuide = document.getElementById('diag-res-guide') as HTMLAnchorElement;
+
+    function renderResult() {
+      const opt = DATA[currentSurface][currentIdx] || DATA[currentSurface][0];
+      resTitle.textContent = opt.title;
+      resBody.textContent = opt.body;
+      resAvoid.textContent = opt.avoid;
+      resPhoto.textContent = opt.photo;
+      resCta.href = opt.estimateUrl;
+      resGuide.href = opt.guideUrl;
+    }
+
+    function renderSymptoms() {
+      const opts = DATA[currentSurface];
+      symWrap.innerHTML = '';
+      opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt.label;
+        btn.className =
+          i === currentIdx
+            ? 'rounded-2xl border-2 border-mineral bg-mineral/8 p-4 text-left text-sm font-bold text-basalt cursor-pointer'
+            : 'rounded-2xl border border-basalt/15 bg-alabaster p-4 text-left text-sm font-medium text-basalt/80 hover:border-basalt/40 cursor-pointer';
+        btn.addEventListener('click', () => {
+          currentIdx = i;
+          renderSymptoms();
+          renderResult();
+        });
+        symWrap.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-diag-surface]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentSurface = btn.dataset.diagSurface || 'hardwood';
+        currentIdx = 0;
+        document.querySelectorAll<HTMLButtonElement>('[data-diag-surface]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-basalt', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-basalt', active);
+          b.classList.toggle('bg-alabaster', !active);
+          b.classList.toggle('text-basalt', !active);
+          b.classList.toggle('border-basalt/15', !active);
+        });
+        renderSymptoms();
+        renderResult();
+      });
+    });
+
+    renderSymptoms();
+    renderResult();
+  </script>
+</BaseLayout>

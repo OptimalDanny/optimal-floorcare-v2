@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, services, SERVICE_MEDIA } from '../../data/site';
+
+const title = 'Commercial & Residential Floor Restoration Services | Cleveland, OH | Optimal';
+const description =
+  'Explore all seven Optimal Hard Surface Restoration services across Greater Cleveland and Northeast Ohio: hardwood, wax removal, stone & marble, LVP, tile & grout, VCT, and commercial carpet.';
+
+const commercial = services.filter((s) => ['service-vct', 'service-commercial'].includes(s.id));
+const allSurface = services.filter((s) => !['service-vct', 'service-commercial'].includes(s.id));
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Services', item: `${SITE.origin}/services/` },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/services/" breadcrumbs={crumbs}>
+  <section class="border-b border-basalt/10 bg-alabaster py-16 sm:py-20 architectural-grid">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-mineral">All Seven Restoration Services</p>
+      <h1 class="font-display mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-basalt sm:text-5xl">
+        Material-specific care for commercial and residential floors.
+      </h1>
+      <p class="mt-4 max-w-2xl text-base text-basalt/75">
+        Every surface requires compatible preparation and chemistry. Choose a guide below to inspect process steps, real limitations, and frequently asked questions.
+      </p>
+    </div>
+  </section>
+
+  <!-- Commercial Specialties -->
+  <section class="border-b border-basalt/10 bg-basalt py-16 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow text-bronze-light">Commercial Programs</p>
+          <h2 class="font-display mt-1.5 text-3xl font-semibold">VCT, Commercial Carpet &amp; Facility Care</h2>
+        </div>
+        <a href="/businesses/" class="text-sm font-semibold text-bronze-light underline underline-offset-4">
+          Visit Commercial Hub &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {commercial.map((s) => {
+          const media = SERVICE_MEDIA[s.id];
+          return (
+            <article class="flex flex-col overflow-hidden rounded-3xl border border-white/12 bg-slate-deep">
+              <img
+                src={media.card}
+                alt={s.photoAlt || `${s.name} in Greater Cleveland and Northeast Ohio`}
+                width="1200"
+                height="800"
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover"
+              />
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 class="font-display text-2xl font-semibold text-white">
+                    <a href={`/services/${s.slug}/`} class="hover:text-bronze-light">{s.name}</a>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-white/75">{s.summary}</p>
+                </div>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a href={`/services/${s.slug}/`} class="rounded-full bg-bronze-light px-4 py-2 text-xs font-bold text-basalt hover:bg-white">
+                    Read service guide &rarr;
+                  </a>
+                  <a href={media.estimateParam} class="rounded-full border border-white/25 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10">
+                    Request quote
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hard Surface Restoration (Residential & Commercial) -->
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-bronze">Hardwood, Stone, Tile, LVP &amp; Polish Removal</p>
+      <h2 class="font-display mt-1.5 text-3xl font-semibold text-basalt">
+        Residential &amp; Commercial Hard Surfaces
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {allSurface.map((s) => {
+          const media = SERVICE_MEDIA[s.id];
+          return (
+            <article class="flex flex-col overflow-hidden rounded-3xl border border-basalt/10 bg-alabaster">
+              <img
+                src={media.card}
+                alt={s.photoAlt || `${s.name} in Greater Cleveland and Northeast Ohio`}
+                width="960"
+                height="640"
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover"
+              />
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-basalt">
+                    <a href={`/services/${s.slug}/`} class="hover:text-mineral">{s.name}</a>
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-basalt/75">{s.summary}</p>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-basalt/10 pt-4 text-xs font-semibold">
+                  <a href={`/services/${s.slug}/`} class="text-mineral hover:underline">Full guide &rarr;</a>
+                  <a href={media.estimateParam} class="text-basalt hover:text-mineral">Request estimate</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

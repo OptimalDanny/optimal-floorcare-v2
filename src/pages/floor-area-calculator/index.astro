@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'Floor Area Calculator | Optimal Hard Surface Restoration';
+const description =
+  'Measure rooms, hallways, or commercial suites to estimate total floor square footage before requesting a Northeast Ohio floor care assessment.';
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Floor Area Calculator', item: `${SITE.origin}/floor-area-calculator/` },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/floor-area-calculator/" breadcrumbs={crumbs}>
+  <section class="bg-alabaster py-14 sm:py-20 architectural-grid">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-mineral">Measurement Studio</p>
+      <h1 class="font-display mt-2.5 text-4xl font-semibold tracking-tight text-basalt sm:text-5xl">
+        How much floor is there?
+      </h1>
+      <p class="mt-3 text-base text-basalt/75">
+        Rough measurements are plenty to start a conversation. Add rooms or commercial zones below to total your square footage and pass it directly into your assessment request.
+      </p>
+
+      <div class="mt-8 rounded-3xl border border-basalt/10 bg-white p-6 shadow-sm sm:p-8">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-semibold text-basalt">
+            Property type
+            <select id="calc-prop" class="mt-1.5 w-full rounded-xl border border-basalt/15 bg-alabaster px-3.5 py-2.5 text-sm">
+              <option value="residential">Residential Home</option>
+              <option value="commercial">Commercial Facility</option>
+            </select>
+          </label>
+          <label class="block text-sm font-semibold text-basalt">
+            Primary surface
+            <select id="calc-surface" class="mt-1.5 w-full rounded-xl border border-basalt/15 bg-alabaster px-3.5 py-2.5 text-sm">
+              <option value="hardwood-floor-refinishing">Hardwood</option>
+              <option value="tile-grout-cleaning-color-sealing">Tile &amp; Grout</option>
+              <option value="natural-stone-marble-restoration">Natural Stone / Marble</option>
+              <option value="lvp-lvt-laminate-cleaning-protection">LVP / Vinyl / Laminate</option>
+              <option value="commercial-vct-floor-scrubbing-recoating">Commercial VCT</option>
+              <option value="commercial-carpet-cleaning">Commercial Carpet</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="calc-rooms" class="mt-6 space-y-3"></div>
+
+        <button
+          type="button"
+          id="calc-add-room"
+          class="mt-4 rounded-full border border-basalt/20 bg-alabaster px-4 py-2 text-xs font-bold text-basalt hover:bg-limestone cursor-pointer"
+        >
+          + Add another room or zone
+        </button>
+
+        <div class="mt-8 flex flex-col justify-between gap-5 rounded-2xl bg-basalt p-6 text-white sm:flex-row sm:items-center">
+          <div>
+            <p class="eyebrow text-bronze-light">Estimated Total Area</p>
+            <p class="font-display mt-1 text-4xl font-semibold">
+              <span id="calc-total">360</span> <span class="text-xl font-normal text-white/70">sq ft</span>
+            </p>
+            <p class="mt-1 text-xs text-white/60">Final measurements and exact pricing are confirmed during assessment.</p>
+          </div>
+          <a
+            id="calc-estimate-link"
+            href="/estimate/?property=residential&service=hardwood-floor-refinishing"
+            class="inline-flex items-center justify-center rounded-full bg-bronze-light px-6 py-3.5 text-sm font-bold text-basalt hover:bg-white"
+          >
+            Continue to Assessment &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    type Room = { name: string; length: number; width: number };
+    const rooms: Room[] = [
+      { name: 'Main room / lobby', length: 20, width: 14 },
+      { name: 'Hallway / kitchen', length: 16, width: 5 },
+    ];
+
+    const list = document.getElementById('calc-rooms')!;
+    const totalEl = document.getElementById('calc-total')!;
+    const propEl = document.getElementById('calc-prop') as HTMLSelectElement;
+    const surfEl = document.getElementById('calc-surface') as HTMLSelectElement;
+    const linkEl = document.getElementById('calc-estimate-link') as HTMLAnchorElement;
+
+    function sync() {
+      const total = rooms.reduce((sum, r) => sum + Math.max(0, Number(r.length) || 0) * Math.max(0, Number(r.width) || 0), 0);
+      totalEl.textContent = Math.round(total).toLocaleString();
+      const summary = rooms.map((r) => `${r.name || 'Room'} (${r.length}x${r.width} ft)`).join(', ');
+      const url = new URL('/estimate/', window.location.origin);
+      url.searchParams.set('property', propEl.value);
+      url.searchParams.set('service', surfEl.value);
+      url.searchParams.set('area', `${Math.round(total)} sq ft`);
+      url.searchParams.set('rooms', summary);
+      linkEl.href = url.pathname + url.search;
+    }
+
+    function render() {
+      list.innerHTML = '';
+      rooms.forEach((r, idx) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-12 gap-2.5 rounded-2xl border border-basalt/10 bg-alabaster p-3.5 items-end';
+        row.innerHTML = `
+          <label class="col-span-12 sm:col-span-5 text-xs font-semibold text-basalt">
+            Room / Zone
+            <input type="text" value="${r.name}" class="mt-1 w-full rounded-lg border border-basalt/15 bg-white px-3 py-2 text-sm" data-k="name" />
+          </label>
+          <label class="col-span-5 sm:col-span-3 text-xs font-semibold text-basalt">
+            Length (ft)
+            <input type="number" min="0" step="0.5" value="${r.length}" class="mt-1 w-full rounded-lg border border-basalt/15 bg-white px-3 py-2 text-sm" data-k="length" />
+          </label>
+          <label class="col-span-5 sm:col-span-3 text-xs font-semibold text-basalt">
+            Width (ft)
+            <input type="number" min="0" step="0.5" value="${r.width}" class="mt-1 w-full rounded-lg border border-basalt/15 bg-white px-3 py-2 text-sm" data-k="width" />
+          </label>
+          <div class="col-span-2 sm:col-span-1 text-right">
+            <button type="button" class="rounded-lg px-2 py-2 text-xs font-bold text-basalt/55 hover:text-basalt cursor-pointer" title="Remove">&times;</button>
+          </div>
+        `;
+        row.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            const k = (inp as HTMLInputElement).dataset.k as keyof Room;
+            if (k === 'name') rooms[idx].name = (inp as HTMLInputElement).value;
+            else rooms[idx][k] = Number((inp as HTMLInputElement).value) || 0;
+            sync();
+          });
+        });
+        row.querySelector('button')!.addEventListener('click', () => {
+          if (rooms.length > 1) {
+            rooms.splice(idx, 1);
+            render();
+            sync();
+          }
+        });
+        list.appendChild(row);
+      });
+      sync();
+    }
+
+    document.getElementById('calc-add-room')!.addEventListener('click', () => {
+      rooms.push({ name: `Area ${rooms.length + 1}`, length: 12, width: 12 });
+      render();
+    });
+    propEl.addEventListener('change', sync);
+    surfEl.addEventListener('change', sync);
+    render();
+  </script>
+</BaseLayout>

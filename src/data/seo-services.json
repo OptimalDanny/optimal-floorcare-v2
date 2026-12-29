@@ -1,0 +1,371 @@
+[
+  {
+    "id": "service-hardwood",
+    "slug": "hardwood-floor-refinishing",
+    "name": "Hardwood cleaning & screen-and-recoat",
+    "title": "Hardwood Cleaning & Screen-and-Recoat | Northeast Ohio",
+    "description": "Renew worn hardwood floors with cleaning, screen and recoat, and compatible polyurethane finishes. Serving Greater Cleveland and Northeast Ohio.",
+    "summary": "Hardwood floor cleaning and screen-and-recoat services renew a compatible worn finish without automatically sanding the floor to bare wood.",
+    "terms": [
+      "hardwood floor refinishing",
+      "hardwood floor recoating",
+      "screen and recoat",
+      "hardwood floor cleaning"
+    ],
+    "problems": "Dull finish, light surface scratches and traffic wear can hide the character of a sound wood floor. Wax or acrylic polish can also create a cloudy appearance. We distinguish removable buildup from finish wear before recommending hardwood restoration.",
+    "scope": "A screen and recoat lightly abrades an existing compatible finish before a fresh polyurethane coat is applied. This is different from full sanding and restaining. Deep scratches, exposed wood, incompatible coatings and a desired color change require a separate assessment; cleaning or recoating cannot correct every kind of damage.",
+    "steps": [
+      "Review the wood, existing finish, wear and previous cleaning products.",
+      "Clean and prepare the surface; assess any wax or polish contamination.",
+      "Lightly screen suitable finish and apply a compatible polyurethane recoat.",
+      "Explain the selected sheen, curing time and furniture-return guidance."
+    ],
+    "questions": [
+      [
+        "Is Screen And Recoat The Same As Sanding And Refinishing?",
+        "No. Screen and recoat renews a compatible existing finish. Sanding removes finish and wood at a deeper level and may be needed for a color change or substantial damage. We assess which approach is appropriate before defining the work."
+      ],
+      [
+        "Can Cleaning Fix A Cloudy Hardwood Floor?",
+        "It may help when the cloudiness is caused by residue or removable polish. If the finish itself is worn or damaged, cleaning alone may not restore its appearance. Tell us which products have been used."
+      ],
+      [
+        "How Much Does Hardwood Floor Restoration Cost?",
+        "Price depends on the area, finish compatibility, preparation and condition. Request an assessment for project pricing. In-home consultations are free within a 20-minute drive of Broadview Heights, Ohio; $50 outside that area; the restoration work is quoted separately."
+      ]
+    ],
+    "photo": "hardwood-recoating.avif",
+    "photoAlt": "Hardwood floor recoating project by Optimal",
+    "project": "project-screen-recoat-akron",
+    "projectLabel": "Hardwood Screen & Recoat In Akron",
+    "topics": [
+      [
+        "Hardwood floor cleaning",
+        "Cleaning addresses embedded soil and suitable residue. It does not repair deep scratches, expose new wood or change the stain color."
+      ],
+      [
+        "Wax and polish removal",
+        "Qualifying wax or acrylic polish buildup needs a separate compatibility assessment before removal or hardwood floor recoating."
+      ],
+      [
+        "Screen and recoat",
+        "Light abrasion prepares a sound, compatible existing finish before a new protective coat. This is finish renewal rather than sanding the floor to bare wood."
+      ],
+      [
+        "Full sanding and refinishing",
+        "Hardwood floor refinishing by full sanding removes existing finish and works into the wood. Deep damage, exposed wood and stain-color changes may require that different scope. Optimal’s offered work here is cleaning, qualifying buildup removal and compatible recoating; confirm any sanding or restaining scope before planning it."
+      ]
+    ]
+  },
+  {
+    "id": "service-wax",
+    "slug": "floor-wax-polish-removal",
+    "name": "Floor Wax & Polish Removal",
+    "title": "Floor Wax & Polish Removal | Hardwood & LVP | Optimal",
+    "description": "Professional wax and acrylic polish removal from qualifying hardwood, LVP and vinyl floors in Northeast Ohio. Assess cloudy floors and sticky buildup.",
+    "summary": "Floor wax and polish removal addresses unwanted layers on qualifying hardwood, LVP and vinyl floors before deciding whether further restoration is needed.",
+    "terms": [
+      "floor wax removal",
+      "floor polish removal",
+      "hardwood wax removal",
+      "acrylic polish removal"
+    ],
+    "problems": "Cloudy floors, sticky residue, footprints and patchy shine can result from repeated wax or acrylic polish applications. Adding another shine product may cover the problem temporarily while leaving more buildup to remove.",
+    "scope": "The floor material and product history determine the removal method. We assess the coating before choosing preparation that suits the surface underneath. Removal is not a promise that every floor will need or accept a new coating; the exposed finish must be evaluated first.",
+    "steps": [
+      "Identify the floor and the wax, polish or cleaner history if known.",
+      "Assess removal compatibility and the condition beneath the buildup.",
+      "Remove qualifying residue and clean the surface.",
+      "Review whether finish renewal or compatible protection is appropriate."
+    ],
+    "questions": [
+      [
+        "Can You Remove Wax From Hardwood Floors?",
+        "Yes, on qualifying hardwood surfaces after checking the existing finish and contamination. Tell us about wax, oil-based products or acrylic polishes previously applied."
+      ],
+      [
+        "Do You Remove Polish From LVP And Vinyl?",
+        "On suitable flooring, yes. The wear layer and coating history matter. A method used on hardwood should not automatically be used on a vinyl floor."
+      ],
+      [
+        "Will Wax Removal Repair Scratches?",
+        "Removing residue can reveal the actual finish, but it does not repair deep scratches, gouges or damaged planks. Those concerns are assessed separately."
+      ]
+    ],
+    "photo": "hardwood-wax-removal.avif",
+    "photoAlt": "Wax removal from a hardwood floor by Optimal",
+    "topics": [
+      [
+        "Hardwood Wax Removal",
+        "Floor wax removal begins with identifying the coating on the wood. Tell us which products were applied and how the floor looked before buildup appeared."
+      ],
+      [
+        "Floor Polish Removal",
+        "Acrylic polish removal can address layers that create uneven shine on qualifying hardwood or vinyl. After preparation, we assess the original surface before discussing additional finish."
+      ]
+    ]
+  },
+  {
+    "id": "service-stone",
+    "slug": "natural-stone-marble-restoration",
+    "name": "Natural Stone & Marble Restoration",
+    "title": "Natural Stone & Marble Restoration | Northeast Ohio",
+    "description": "Marble, travertine and limestone cleaning, honing, polishing and sealing for floors, countertops and tables in Greater Cleveland and Northeast Ohio.",
+    "summary": "Natural stone cleaning, honing, polishing and sealing help restore marble, travertine and limestone floors, countertops, tables and vanities.",
+    "terms": [
+      "natural stone restoration",
+      "marble polishing",
+      "travertine cleaning",
+      "stone sealing",
+      "countertop restoration",
+      "limestone cleaning",
+      "stone honing"
+    ],
+    "problems": "Etch marks, dull patches, embedded soil and stains are different problems. A kitchen counter with an etched finish needs a different assessment from a stone entry floor with cleaning residue. Identifying the stone and whether it is polished or honed comes first.",
+    "scope": "Honing and polishing address the stone's finish when appropriate; cleaning removes suitable soil and residue. Sealing and compatible silicon-ceramic protection are discussed after restoration needs are assessed. A sealer does not remove an existing etch mark, and the treatment must suit the stone and desired sheen. Penetrating sealers do not make marble acid-proof or prevent all etching. Protection is selected for the actual stone and finish.",
+    "steps": [
+      "Identify the stone, existing finish and type of mark or buildup.",
+      "Assess cleaning, honing or polishing appropriate to the surface.",
+      "Restore suitable floors, counters, tables or vanities to the agreed scope.",
+      "Discuss compatible sealing or protection and ongoing care."
+    ],
+    "questions": [
+      [
+        "Do You Restore Marble Countertops And Tables?",
+        "Yes. Natural stone services include countertops, tables and vanities as well as floors. Share the stone type, finish and the marks you want assessed."
+      ],
+      [
+        "Can A Sealer Remove Etching From Marble?",
+        "No. Sealing protects a compatible surface but does not correct existing etching. The affected finish needs assessment for appropriate restoration before protection."
+      ],
+      [
+        "Do You Clean And Seal Travertine?",
+        "Yes. Travertine cleaning and compatible sealing are part of our natural stone care. We assess the finish, soil and condition before selecting the process."
+      ]
+    ],
+    "photo": "travertine.avif",
+    "photoAlt": "Travertine floor restoration project by Optimal",
+    "project": "project-natural-stone-protection-bath",
+    "projectLabel": "Natural Stone Cleaning & Protection In Bath",
+    "topics": [
+      [
+        "Marble Polishing And Stone Honing",
+        "Natural stone restoration should match the finish you want to keep. Marble polishing and stone honing are assessed for dull or etched areas, with the process selected for the actual stone."
+      ],
+      [
+        "Countertop Restoration",
+        "Stone counters, tables and vanities may show rings, dull patches or residue. Countertop restoration starts by distinguishing etching from stains and surface buildup."
+      ],
+      [
+        "Stone Sealing And Protection",
+        "Travertine and limestone cleaning can be followed by compatible stone sealing. A protective treatment is selected after the condition and finish are reviewed."
+      ]
+    ]
+  },
+  {
+    "id": "service-vinyl",
+    "slug": "lvp-lvt-laminate-cleaning-protection",
+    "name": "LVP, LVT & Laminate Cleaning & Protection",
+    "title": "LVP, LVT & Laminate Floor Cleaning | Northeast Ohio",
+    "description": "Professional LVP, LVT, vinyl and laminate floor cleaning, buildup removal and compatible protective coatings in Greater Cleveland and Northeast Ohio.",
+    "summary": "Professional luxury vinyl plank (LVP), luxury vinyl tile (LVT) and laminate floor cleaning removes suitable soil and residue, with protective coatings considered only for compatible surfaces.",
+    "terms": [
+      "LVP cleaning",
+      "LVT cleaning",
+      "laminate floor cleaning",
+      "vinyl floor cleaning",
+      "LVP protective coatings",
+      "luxury vinyl plank cleaning"
+    ],
+    "problems": "A wood-look floor can be vinyl or laminate, with very different care requirements from hardwood. Embedded dirt, cloudy cleaning residue and uneven sheen do not always mean the wear layer is worn out. We evaluate the cause before choosing cleaning or protection.",
+    "scope": "Tell us the manufacturer or flooring product if you know it. We check existing finish, past polish applications and care guidance before recommending a coating. Cleaning and protection do not repair deep gouges, water-damaged boards or broken planks, and some flooring is unsuitable for an added finish.",
+    "steps": [
+      "Identify LVP, LVT, vinyl or laminate and review product guidance.",
+      "Assess soil, buildup and wear-layer condition.",
+      "Clean and prepare the surface using a compatible method.",
+      "Discuss a protective coating only where the flooring and finish allow it."
+    ],
+    "questions": [
+      [
+        "Why Does My LVP Floor Look Cloudy After Mopping?",
+        "Cloudiness can come from cleaner residue, polish buildup or wear. Share the products used and where the problem appears. The cause determines whether cleaning or a different treatment is appropriate."
+      ],
+      [
+        "Can Laminate Floors Be Coated?",
+        "Only where the flooring and existing finish are compatible with the proposed treatment. We do not assume every laminate floor should receive a coating."
+      ],
+      [
+        "Do You Clean Commercial Luxury Vinyl Floors?",
+        "Yes. We assess luxury vinyl in commercial interiors as well as homes. Tell us about traffic levels, operating hours and access requirements."
+      ]
+    ],
+    "photo": "lvp-cleaning-protection.avif",
+    "photoAlt": "LVP floor cleaning and protection by Optimal",
+    "project": "project-lvp-cleaning-beachwood",
+    "projectLabel": "Commercial LVP Cleaning In Beachwood",
+    "topics": [
+      [
+        "Luxury Vinyl Plank Cleaning",
+        "LVP cleaning addresses embedded dirt and residue on qualifying vinyl planks. Luxury vinyl plank cleaning should follow the needs of the wear layer, not a hardwood sanding process."
+      ],
+      [
+        "LVT Cleaning And Vinyl Floor Cleaning",
+        "Luxury vinyl tile has the same need for material identification as other vinyl floors. LVT cleaning and vinyl floor cleaning are planned around the finish and the products previously used."
+      ],
+      [
+        "LVP Protective Coatings",
+        "LVP protective coatings are considered after cleaning and compatibility review. Laminate floor cleaning also requires its own assessment; a suitable treatment for vinyl may not suit laminate."
+      ]
+    ]
+  },
+  {
+    "id": "service-tile",
+    "slug": "tile-grout-cleaning-color-sealing",
+    "name": "Tile & Grout Cleaning, Sealing & Color Sealing",
+    "title": "Tile & Grout Cleaning & Color Sealing | Northeast Ohio",
+    "description": "Tile and grout deep cleaning, grout sealing, color sealing and shower care for Northeast Ohio homes and businesses. Request an Optimal assessment.",
+    "summary": "Tile and grout cleaning, clear sealing and grout color sealing refresh suitable kitchen floors, bathrooms, showers and high-traffic surfaces.",
+    "terms": [
+      "tile and grout cleaning",
+      "grout color sealing",
+      "grout sealing",
+      "shower tile cleaning",
+      "tile restoration"
+    ],
+    "problems": "Discolored grout, embedded soil and buildup can make a tile floor look dirty even after mopping. A shower may need cleaning and surface protection, while loose tile or failing joints need a different repair plan. We assess the condition before recommending treatment.",
+    "scope": "Cleaning comes before sealing. A compatible penetrating sealer helps protect porous grout while preserving its appearance; color sealing can create a more uniform grout shade. Neither process substitutes for structural repairs, waterproofing work or replacement of loose tile.",
+    "steps": [
+      "Review tile, grout condition and any previous sealers or coatings.",
+      "Deep-clean suitable tile and grout to remove soil and buildup.",
+      "Assess clear sealing or grout color sealing for the desired result.",
+      "Explain compatible surface protection and ongoing cleaning guidance."
+    ],
+    "questions": [
+      [
+        "What Is Grout Color Sealing?",
+        "Grout color sealing applies a compatible colored treatment after cleaning to create a more uniform grout appearance. Suitability depends on the grout and its condition."
+      ],
+      [
+        "Do You Clean Shower Tile And Grout?",
+        "Yes. Shower tile and grout can be assessed for cleaning, sealing and restoration. Loose tile, damaged joints or water-related problems may need repairs outside the cleaning scope."
+      ],
+      [
+        "Is Clear Sealing Different From Color Sealing?",
+        "Yes. Clear sealing helps protect suitable porous grout while retaining its appearance. Color sealing is chosen when a more consistent grout shade is part of the goal."
+      ]
+    ],
+    "photo": "grout-color-sealing.jpeg",
+    "photoAlt": "Tile and grout color sealing project by Optimal",
+    "topics": [
+      [
+        "Shower Tile Cleaning",
+        "Shower tile cleaning focuses on suitable buildup and grout discoloration. Tell us about damaged joints or loose tiles so those concerns can be separated from cleaning and sealing."
+      ],
+      [
+        "Tile Restoration And Grout Appearance",
+        "Tile restoration may involve deep cleaning and a compatible protective treatment. Grout color sealing can improve an uneven grout shade after preparation."
+      ]
+    ]
+  },
+  {
+    "id": "service-vct",
+    "slug": "commercial-vct-floor-scrubbing-recoating",
+    "name": "Commercial VCT cleaning, stripping & refinishing",
+    "title": "Commercial VCT Cleaning, Stripping & Refinishing | Optimal",
+    "description": "VCT scrub and recoat, full stripping with traditional commercial floor finish, or compatible RexPro V-Shield. Assess your Northeast Ohio commercial floor.",
+    "summary": "Commercial VCT floor cleaning, deep scrub and recoat, full stripping and traditional floor finish, or compatible RexPro V-Shield are selected for the floor and maintenance goals.",
+    "terms": [
+      "VCT floor cleaning",
+      "VCT wax removal",
+      "commercial floor maintenance",
+      "vinyl composition tile"
+    ],
+    "problems": "Embedded dirt, scuffs, worn traffic lanes and uneven or built-up finish call for different levels of VCT care. We inspect the vinyl composition tile and existing finish before selecting routine maintenance or full stripping.",
+    "scope": "Selection depends on floor condition, existing finish, use, access, downtime and maintenance goals. A sound finish may be suitable for a deep scrub and recoat. Heavy buildup or failing finish may require a full strip and new traditional commercial floor finish. RexPro V-Shield is a separate option only after substrate and finish compatibility review and preparation to current manufacturer requirements; it is not suitable for every VCT floor.",
+    "steps": [
+      "Review VCT, existing finish, traffic and the condition of the tile.",
+      "Discuss occupied areas, access, furniture or equipment arrangements and maintenance goals.",
+      "Agree on scrub/recoat, full strip with traditional finish, or compatible RexPro V-Shield.",
+      "Confirm preparation, return-to-use instructions and ongoing maintenance for the selected system."
+    ],
+    "questions": [
+      [
+        "Can you maintain the existing finish?",
+        "Yes, where the existing finish is sound and compatible. A deep scrub and recoat may be appropriate; damaged or contaminated finish may require full stripping."
+      ],
+      [
+        "Do you apply traditional commercial floor finish?",
+        "Yes. Full strip and traditional floor finish is an available service. We also assess compatible existing finish for deep scrub and recoat."
+      ],
+      [
+        "Is RexPro V-Shield appropriate for every VCT floor?",
+        "No. We first review the substrate, previous finish, preparation requirements and manufacturer guidance. It is an alternative coating option, not a universal replacement for traditional finish."
+      ],
+      [
+        "How do you plan around an occupied property?",
+        "Tell us the operating hours, access routes, furniture or equipment needs and areas that must stay accessible. Availability, downtime and return-to-use instructions are confirmed for the agreed scope."
+      ]
+    ],
+    "topics": [
+      [
+        "Deep scrub and recoat",
+        "For a suitable existing finish, deep scrubbing removes soil and worn surface layers before compatible traditional commercial floor finish is reapplied. This maintenance option retains sound finish rather than stripping every layer."
+      ],
+      [
+        "Full strip and traditional floor finish",
+        "VCT wax removal and full stripping address built-up or failing finish. The floor is prepared before applying a suitable traditional commercial floor finish. Commercial floor maintenance remains part of the plan."
+      ],
+      [
+        "Full strip and RexPro V-Shield",
+        "This multi-component silicon-ceramic coating is a distinct option for compatible porous vinyl/VCT. Existing wax, sealers, coatings and residues must be fully removed, and the substrate must be clean and dry. Manufacturer requirements, environmental conditions and the selected system determine application and return-to-use guidance."
+      ]
+    ]
+  },
+  {
+    "id": "service-commercial",
+    "slug": "commercial-carpet-cleaning",
+    "name": "Commercial Carpet Cleaning & Maintenance",
+    "title": "Commercial Carpet Cleaning | Northeast Ohio | Optimal",
+    "description": "Commercial carpet cleaning for Northeast Ohio offices, restaurants, apartment common areas and managed properties. Hot-water extraction and low-moisture care.",
+    "summary": "Commercial carpet cleaning and maintenance serve offices, restaurants, apartment common areas and other business interiors. Residential carpet cleaning is not offered.",
+    "terms": [
+      "commercial carpet cleaning",
+      "office carpet cleaning",
+      "commercial carpet maintenance",
+      "hot-water extraction",
+      "low-moisture carpet cleaning"
+    ],
+    "problems": "High-traffic hallways, shared entrances and occupied workspaces need care suited to the carpet and how the property operates. Describe traffic patterns, soil and access constraints so the assessment addresses the areas that affect your occupants most.",
+    "scope": "Hot-water extraction or low-moisture methods are selected for the carpet and property. Portable equipment supports multi-level buildings and areas with limited access. The method and return-to-use guidance depend on the actual carpet and selected treatment; there is no single drying time for every job.",
+    "steps": [
+      "Review commercial carpet type, condition and traffic patterns.",
+      "Discuss operating hours, access and the areas included.",
+      "Select appropriate hot-water extraction or low-moisture cleaning.",
+      "Provide return-to-use guidance and discuss maintenance planning."
+    ],
+    "questions": [
+      [
+        "Do You Offer Residential Carpet Cleaning?",
+        "No. Carpet services are for commercial properties and common areas. Residential services focus on hardwood, LVP, LVT, vinyl, laminate, tile, grout and natural stone."
+      ],
+      [
+        "Do You Clean Apartment Building Hallways?",
+        "Commercial carpet services include apartment common areas and shared hallways. Tell us about building access, floor levels and the areas you want assessed."
+      ],
+      [
+        "Which Carpet Cleaning Method Do You Use?",
+        "Hot-water extraction and low-moisture maintenance methods are available. The carpet, soil and property requirements determine the suitable method."
+      ]
+    ],
+    "topics": [
+      [
+        "Office Carpet Cleaning",
+        "Office carpet cleaning can be planned for occupied workspaces, corridors and shared areas. Describe the busiest routes and any access limits when requesting service."
+      ],
+      [
+        "Commercial Carpet Maintenance",
+        "Commercial carpet maintenance is selected around carpet condition, traffic and property use. Hot-water extraction or low-moisture carpet cleaning may be appropriate depending on those conditions."
+      ]
+    ]
+  }
+]

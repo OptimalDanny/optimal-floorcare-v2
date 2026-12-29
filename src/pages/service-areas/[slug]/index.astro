@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  SITE,
+  serviceAreas,
+  services,
+  areaSlug,
+  SERVICE_MEDIA,
+  buildFaqNode,
+  type ServiceAreaItem,
+} from '../../../data/site';
+
+export function getStaticPaths() {
+  return serviceAreas.map((area) => ({
+    params: { slug: areaSlug(area.name) },
+    props: { area },
+  }));
+}
+
+interface Props {
+  area: ServiceAreaItem;
+}
+
+const { area } = Astro.props;
+const slug = areaSlug(area.name);
+const canonicalPath = `/service-areas/${slug}/`;
+const canonicalUrl = `${SITE.origin}${canonicalPath}`;
+
+const title = `Floor Cleaning & Restoration in ${area.name}, Ohio | Optimal`;
+const description = `Commercial and residential floor cleaning, hardwood screen-and-recoat, stone & marble restoration, tile & grout sealing, LVP care, VCT, and carpet maintenance in ${area.name}, Ohio.`;
+
+const resolvedPhoto = area.photo
+  ? area.photo.startsWith('/')
+    ? area.photo
+    : `/assets/${area.photo.replace(/^assets\//, '')}`
+  : undefined;
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Service Areas', item: `${SITE.origin}/service-areas/` },
+  { name: `${area.name}, Ohio`, item: canonicalUrl },
+];
+
+const areaSchema = [buildFaqNode(canonicalUrl, area.questions)];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  breadcrumbs={crumbs}
+  schemaNodes={areaSchema}
+  ogImage={resolvedPhoto ? `${SITE.origin}${resolvedPhoto}` : SITE.defaultOgImage}
+>
+  <section class="border-b border-basalt/10 bg-alabaster py-14 sm:py-18 architectural-grid">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-5 font-mono text-xs text-basalt/60">
+        <a href="/" class="hover:text-mineral">Home</a> / <a href="/service-areas/" class="hover:text-mineral">Service Areas</a> / <span class="text-basalt">{area.name}, Ohio</span>
+      </nav>
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="eyebrow text-mineral">Service Coverage · {area.name}, Ohio</p>
+          <h1 class="font-display mt-2.5 text-4xl font-semibold leading-[1.08] tracking-tight text-basalt sm:text-5xl">
+            Floor cleaning &amp; restoration in {area.name}, Ohio.
+          </h1>
+          <p class="mt-2 font-mono text-xs font-semibold uppercase tracking-wider text-bronze">
+            {area.focus}
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-basalt/80">{area.intro}</p>
+          <p class="mt-3 text-sm leading-relaxed text-basalt/70">{area.planning}</p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={`/estimate/?community=${encodeURIComponent(area.name + ', OH')}`}
+              class="rounded-full bg-basalt px-6 py-3 text-sm font-bold text-white hover:bg-mineral"
+            >
+              Request {area.name} Assessment &rarr;
+            </a>
+            <a
+              href="/estimate/?property=commercial&source=walkthrough"
+              class="rounded-full border border-basalt/20 bg-white px-5 py-3 text-sm font-semibold text-basalt hover:bg-limestone"
+            >
+              Commercial Walkthrough
+            </a>
+          </div>
+          <p class="mt-4 text-xs text-basalt/55">
+            {SITE.consultationRadiusNote} This page describes service coverage in {area.name}, not a separate local branch office.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          {resolvedPhoto ? (
+            <figure class="overflow-hidden rounded-3xl border border-basalt/10 bg-white shadow-xl">
+              <img
+                src={resolvedPhoto}
+                alt={area.photo_alt || `Floor restoration project in ${area.name}, Ohio`}
+                width="1200"
+                height="900"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption class="p-4 text-xs text-basalt/75">
+                {area.photo_caption}
+                {area.project_anchor && (
+                  <a href={`/#${area.project_anchor}`} class="mt-2 block font-semibold text-mineral underline underline-offset-4">
+                    View verified {area.name} project proof &rarr;
+                  </a>
+                )}
+              </figcaption>
+            </figure>
+          ) : (
+            <div class="rounded-3xl bg-basalt p-7 text-white shadow-xl">
+              <p class="eyebrow text-bronze-light">Serving {area.name} Commercial &amp; Residential</p>
+              <h2 class="font-display mt-2 text-2xl font-semibold">Start with a daylight floor photo.</h2>
+              <p class="mt-3 text-sm leading-relaxed text-white/75">
+                Whether you manage a business property or own a home in {area.name}, send one photo and tell us which surfaces need attention. We&rsquo;ll outline realistic care options before scheduling.
+              </p>
+              <a href={SITE.phoneHref} class="mt-5 inline-block font-mono text-base font-bold text-bronze-light hover:text-white">
+                {SITE.phoneDisplay}
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All 7 Services in This Community (Preserves exact id={s.id} and 126 city-service links) -->
+  <section class="border-b border-basalt/10 bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-bronze">Services Available in {area.name}, OH</p>
+      <h2 class="font-display mt-2 text-3xl font-semibold text-basalt">
+        All seven commercial &amp; residential floor services
+      </h2>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => {
+          const media = SERVICE_MEDIA[s.id];
+          return (
+            <article id={s.id} class="flex flex-col justify-between rounded-3xl border border-basalt/10 bg-alabaster p-6">
+              <div>
+                <p class="eyebrow text-[10px] text-mineral">
+                  {media?.audience === 'commercial' ? 'Commercial' : media?.audience === 'residential' ? 'Residential' : 'Commercial & Residential'}
+                </p>
+                <h3 class="font-display mt-1.5 text-xl font-semibold text-basalt">
+                  <a href={`/services/${s.slug}/`} class="hover:text-mineral">{s.name}</a>
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-basalt/75">{s.summary}</p>
+              </div>
+              <div class="mt-5 flex items-center justify-between border-t border-basalt/10 pt-4 text-xs font-semibold">
+                <a href={`/services/${s.slug}/`} class="text-mineral hover:underline">
+                  Service guide &rarr;
+                </a>
+                <a href={media?.estimateParam ?? '/estimate/'} class="text-basalt hover:text-mineral">
+                  Request quote
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Local FAQs -->
+  <section class="border-b border-basalt/10 bg-alabaster py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-mineral">{area.name} Planning Questions</p>
+      <h2 class="font-display mt-2 text-3xl font-semibold text-basalt">Frequently asked questions</h2>
+      <div class="mt-6 space-y-4">
+        {area.questions.map(([q, a]) => (
+          <details open class="rounded-2xl border border-basalt/10 bg-white p-5">
+            <summary class="cursor-pointer text-base font-bold text-basalt">{q}</summary>
+            <p class="mt-3 text-sm leading-relaxed text-basalt/75">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Nearby Communities -->
+  <section class="bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-bronze">Nearby Northeast Ohio Communities We Serve</p>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        {area.related.map((rel) => (
+          <a
+            href={`/service-areas/${areaSlug(rel)}/`}
+            class="rounded-full border border-basalt/15 bg-alabaster px-4 py-2 text-sm font-semibold text-basalt hover:border-mineral hover:bg-mineral hover:text-white"
+          >
+            {rel}, Ohio
+          </a>
+        ))}
+        <a
+          href="/service-areas/"
+          class="rounded-full border border-mineral/30 bg-white px-4 py-2 text-sm font-semibold text-mineral hover:bg-mineral hover:text-white"
+        >
+          All 18 service areas &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'Privacy and Assessment Requests | Optimal Hard Surface Restoration';
+const description =
+  'How Optimal Hard Surface Restoration handles assessment requests, optional floor photographs, contact information, and site analytics.';
+
+const crumbs = [
+  { name: 'Home', item: `${SITE.origin}/` },
+  { name: 'Privacy', item: `${SITE.origin}/privacy/` },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/privacy/" breadcrumbs={crumbs}>
+  <section class="bg-alabaster py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <p class="eyebrow text-mineral">Privacy &amp; Data Handling</p>
+      <h1 class="font-display mt-3 text-4xl font-semibold tracking-tight text-basalt">
+        Privacy and assessment requests
+      </h1>
+
+      <div class="prose prose-slate mt-8 max-w-none rounded-3xl border border-basalt/10 bg-white p-8">
+        <h2>What you share when requesting an assessment</h2>
+        <p>
+          When you submit the assessment form on <code>optimalfloorcare.com/estimate/</code>, your contact details, property type, service notes, community or ZIP, and any optional floor photograph are transmitted to Optimal&rsquo;s estimate intake system (<code>app.optimalai.systems</code>) solely to review your surface condition and follow up on your request.
+        </p>
+
+        <h2>Optional photographs</h2>
+        <p>
+          Photographs are optional and upload only after you confirm and submit your request. Optional photos may be reviewed with AI-assisted surface analysis alongside human review by Optimal to help prepare for your consultation. Please leave out people, private documents, security or access codes, financial information, and anything unrelated to the floor surface.
+        </p>
+
+        <h2>Browser draft behavior &amp; analytics</h2>
+        <p>
+          Planning tools such as the floor area calculator and surface guide may store non-sensitive room dimensions or surface selections temporarily in your current browser tab so they carry smoothly into your assessment request. Sensitive contact fields are masked from session analytics (<code>data-clarity-mask="true"</code>).
+        </p>
+
+        <h2>Questions or deletion requests</h2>
+        <p>
+          Optimal Hard Surface Restoration is operated by {SITE.legalName}. For questions about how your information is handled or to request deletion of a previous inquiry, email <a href={SITE.emailHref}>{SITE.email}</a> or call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

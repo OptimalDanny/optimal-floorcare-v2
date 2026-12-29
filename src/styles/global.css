@@ -1,0 +1,470 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/jetbrains-mono";
+@import "photoswipe/style.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #f7f5f0;
+  --color-limestone: #efebe3;
+  --color-basalt: #0f1519;
+  --color-slate-deep: #182128;
+  --color-bronze: #9a6738;
+  --color-bronze-light: #c48f5a;
+  --color-mineral: #17524f;
+  --color-mineral-light: #237470;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-alabaster);
+    color: var(--color-basalt);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #17524f;
+    color: #ffffff;
+  }
+}
+
+/* Editorial utility classes */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+}
+
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 21, 25, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 21, 25, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Before / After Comparison Slider */
+img-comparison-slider {
+  --divider-width: 2px;
+  --divider-color: #ffffff;
+  --default-handle-opacity: 1;
+  --default-handle-width: 48px;
+  --default-handle-color: #ffffff;
+  border-radius: 1rem;
+  overflow: hidden;
+  display: block;
+  outline: none;
+  box-shadow: 0 18px 45px -20px rgba(15, 21, 25, 0.35);
+}
+
+img-comparison-slider:focus-visible {
+  outline: 2px solid #9a6738;
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   BESPOKE STYLING FOR LIVE #estimate-form WIRE CONTRACT
+   Preserves 100% of live DOM hooks used by /estimate.js
+   ========================================================= */
+.estimate-shell .estimate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.estimate-shell .entry-mode {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  background: #efebe3;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.estimate-shell .entry-mode[hidden] {
+  display: none;
+}
+
+.estimate-shell .entry-mode button {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3f4a52;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.estimate-shell .entry-mode button[aria-pressed="true"] {
+  background: #0f1519;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 21, 25, 0.18);
+}
+
+.estimate-shell .assessment-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.estimate-shell .assessment-progress[hidden] {
+  display: none;
+}
+
+.estimate-shell .assessment-progress li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  background: #f7f5f0;
+  border: 1px solid rgba(15, 21, 25, 0.08);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5b6770;
+}
+
+.estimate-shell .assessment-progress li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(15, 21, 25, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.estimate-shell .assessment-progress li[aria-current="step"] {
+  background: #0f1519;
+  color: #ffffff;
+  border-color: #0f1519;
+}
+
+.estimate-shell .assessment-progress li[aria-current="step"] span {
+  background: #c48f5a;
+  color: #0f1519;
+}
+
+.estimate-shell .assessment-step {
+  border: 1px solid rgba(15, 21, 25, 0.1);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.estimate-shell .assessment-step[hidden] {
+  display: none;
+}
+
+.estimate-shell .assessment-step legend,
+.estimate-shell .assessment-step h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #0f1519;
+  margin-bottom: 0.25rem;
+  padding: 0;
+}
+
+.estimate-shell .estimate-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .estimate-shell .estimate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.estimate-shell label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #182128;
+}
+
+.estimate-shell label[hidden] {
+  display: none;
+}
+
+.estimate-shell label span {
+  font-weight: 400;
+  color: #64717b;
+  font-size: 0.82rem;
+}
+
+.estimate-shell input[type="text"],
+.estimate-shell input[type="email"],
+.estimate-shell input[type="tel"],
+.estimate-shell input[type="number"],
+.estimate-shell input:not([type]),
+.estimate-shell select,
+.estimate-shell textarea {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 21, 25, 0.18);
+  background: #fcfbf9;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: #0f1519;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.estimate-shell input:focus,
+.estimate-shell select:focus,
+.estimate-shell textarea:focus {
+  outline: none;
+  border-color: #17524f;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(23, 82, 79, 0.14);
+}
+
+.estimate-shell input[type="file"] {
+  border: 2px dashed rgba(23, 82, 79, 0.35);
+  border-radius: 1rem;
+  padding: 1.1rem;
+  background: #f4f8f7;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.estimate-shell .field-help,
+.estimate-shell .required-note,
+.estimate-shell .step-intro,
+.estimate-shell .prefill-note,
+.estimate-shell .assessment-consent,
+.estimate-shell .assessment-review-limit {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #53606a;
+  margin: 0;
+}
+
+.estimate-shell .assessment-offline {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.estimate-shell .assessment-options,
+.estimate-shell .request-privacy {
+  border: 1px solid rgba(15, 21, 25, 0.1);
+  border-radius: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  background: #f9f8f4;
+}
+
+.estimate-shell .assessment-options[hidden] {
+  display: none;
+}
+
+.estimate-shell .assessment-options summary,
+.estimate-shell .request-privacy summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #0f1519;
+}
+
+.estimate-shell .assessment-policy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1rem;
+  background: #efebe3;
+  font-size: 0.88rem;
+  color: #27323a;
+}
+
+.estimate-shell .assessment-policy a {
+  color: #17524f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.estimate-shell .assessment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.estimate-shell .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.65rem;
+  border-radius: 999px;
+  background: #0f1519;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.estimate-shell .cta:hover:not(:disabled) {
+  background: #17524f;
+  transform: translateY(-1px);
+}
+
+.estimate-shell .cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.estimate-shell .cta[hidden],
+.estimate-shell .assessment-back[hidden],
+.estimate-shell .text-link[hidden] {
+  display: none;
+}
+
+.estimate-shell .assessment-back {
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 21, 25, 0.2);
+  background: #ffffff;
+  color: #0f1519;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.estimate-shell .text-link {
+  color: #17524f;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.estimate-shell .photo-preview img {
+  max-height: 260px;
+  border-radius: 0.85rem;
+  object-fit: cover;
+  border: 1px solid rgba(15, 21, 25, 0.12);
+}
+
+.estimate-shell .assessment-review dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  background: #f7f5f0;
+  padding: 1rem;
+  border-radius: 0.85rem;
+}
+
+.estimate-shell .assessment-review dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64717b;
+}
+
+.estimate-shell .assessment-review dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+  color: #0f1519;
+}
+
+.estimate-shell #form-status:not(:empty) {
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  background: #eef6f5;
+  border: 1px solid rgba(23, 82, 79, 0.25);
+  color: #0f1519;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.estimate-shell .assessment-recovery {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+}
+
+.estimate-shell .assessment-recovery[hidden] {
+  display: none;
+}
+
+.estimate-shell .assessment-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.estimate-shell .assessment-recovery-actions button,
+.estimate-shell .assessment-recovery-actions a {
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 21, 25, 0.2);
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: #0f1519;
+}

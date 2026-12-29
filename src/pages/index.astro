@@ -1,0 +1,762 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  SITE,
+  services,
+  projects,
+  learningGuides,
+  AREA_GROUPS,
+  SERVICE_MEDIA,
+  PROJECT_MEDIA,
+  areaSlug,
+} from '../data/site';
+
+const title = 'Commercial & Residential Floor Restoration | Cleveland, OH | Optimal';
+const description =
+  'Optimal Hard Surface Restoration cleans tile, grout and carpet, recoats VCT and restores hardwood, marble, stone and LVP for Greater Cleveland businesses and homes.';
+
+const homeSchema = [
+  {
+    '@type': 'HomeAndConstructionBusiness',
+    '@id': `${SITE.origin}/#localbusiness`,
+    name: SITE.brand,
+    url: `${SITE.origin}/`,
+    image: SITE.defaultOgImage,
+    telephone: SITE.telephoneSchema,
+    email: SITE.email,
+    areaServed: AREA_GROUPS.flatMap((g) => g.cities.map((c) => ({ '@type': 'Place', name: `${c}, Ohio` }))),
+    parentOrganization: { '@id': `${SITE.origin}/#organization` },
+  },
+];
+
+const featuredGuides = learningGuides.slice(0, 4);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  schemaNodes={homeSchema}
+>
+  <!-- =========================================================
+       HERO — INSTANT DUAL-PATH CLARITY (COMMERCIAL + RESIDENTIAL)
+       ========================================================= -->
+  <section class="relative overflow-hidden border-b border-basalt/10 bg-alabaster architectural-grid">
+    <div class="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8">
+      <div class="max-w-4xl">
+        <p class="eyebrow inline-flex items-center gap-2 rounded-full border border-basalt/12 bg-white px-3.5 py-1.5 text-mineral shadow-xs">
+          <span class="h-1.5 w-1.5 rounded-full bg-mineral"></span>
+          Greater Cleveland &amp; Northeast Ohio · Commercial &amp; Residential
+        </p>
+        <h1 class="font-display mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-basalt sm:text-6xl lg:text-[4.25rem]">
+          Specialist floor cleaning &amp; restoration for the surfaces you already own.
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-basalt/75 sm:text-lg">
+          Whether you manage an active Northeast Ohio office, lobby, or apartment portfolio—or want honest restoration for the hardwood, marble, tile, or LVP in your home—start with the surface in front of you.
+        </p>
+      </div>
+
+      <!-- DUAL-PATH ARCHITECTURAL CARDS (ABOVE THE FOLD) -->
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <!-- COMMERCIAL PATHWAY (DARK BASALT) -->
+        <article class="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-basalt p-7 text-white shadow-xl sm:p-9">
+          <div class="pointer-events-none absolute inset-0 opacity-20">
+            <img
+              src="/assets/responsive/lvp-cleaning-beachwood-1440.webp"
+              alt="Finished commercial luxury vinyl plank lobby floor in Beachwood, Ohio"
+              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="eager"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/85 to-basalt/60"></div>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3">
+              <span class="eyebrow rounded-full border border-white/20 bg-white/10 px-3 py-1 text-bronze-light">
+                Commercial Properties
+              </span>
+              <span class="font-mono text-xs text-white/60">After-Hours &amp; Recurring</span>
+            </div>
+            <h2 class="font-display mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Commercial floor care around your business hours.
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
+              VCT scrubbing &amp; recoating, commercial tile &amp; grout, office carpet maintenance, lobby LVP care, and apartment unit turnovers across Greater Cleveland.
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-white/85">
+              <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1">VCT Scrub &amp; Recoat</li>
+              <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1">Commercial Carpet</li>
+              <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1">Lobby Tile &amp; Stone</li>
+              <li class="rounded-full border border-white/15 bg-white/5 px-3 py-1">Unit Turnovers</li>
+            </ul>
+          </div>
+
+          <div class="relative z-10 mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="/estimate/?property=commercial&source=walkthrough"
+              class="inline-flex items-center gap-2 rounded-full bg-bronze-light px-5 py-3 text-sm font-bold text-basalt transition-all hover:bg-white"
+            >
+              Schedule Commercial Walkthrough &rarr;
+            </a>
+            <a
+              href="/businesses/"
+              class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+            >
+              Commercial Services
+            </a>
+            <a
+              href="/maintenance-planner/"
+              class="text-xs font-semibold text-white/75 underline underline-offset-4 hover:text-white"
+            >
+              Annual Planner
+            </a>
+          </div>
+        </article>
+
+        <!-- RESIDENTIAL PATHWAY (WARM ALABASTER / ARCHITECTURAL CARD) -->
+        <article class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-basalt/12 bg-white p-7 text-basalt shadow-xl sm:p-9">
+          <div class="pointer-events-none absolute inset-0 opacity-15">
+            <img
+              src="/assets/responsive/screen-recoat-akron-1440.webp"
+              alt="Restored original hardwood floor in Akron, Ohio"
+              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="eager"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-white via-white/90 to-white/65"></div>
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3">
+              <span class="eyebrow rounded-full border border-mineral/20 bg-mineral/8 px-3 py-1 text-mineral">
+                Residential Homes
+              </span>
+              <span class="font-mono text-xs text-basalt/60">Surface-First Honesty</span>
+            </div>
+            <h2 class="font-display mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Restore original hardwood, stone, marble, tile &amp; LVP.
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-basalt/75 sm:text-base">
+              Screen-and-recoat hardwood without automatic full sanding, remove cloudy wax or polish buildup, reduce marble etching, and deep-clean &amp; color-seal grout.
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-basalt/80">
+              <li class="rounded-full border border-basalt/12 bg-alabaster px-3 py-1">Hardwood Recoat</li>
+              <li class="rounded-full border border-basalt/12 bg-alabaster px-3 py-1">Marble &amp; Stone</li>
+              <li class="rounded-full border border-basalt/12 bg-alabaster px-3 py-1">Tile &amp; Grout</li>
+              <li class="rounded-full border border-basalt/12 bg-alabaster px-3 py-1">Wax / Polish Removal</li>
+            </ul>
+          </div>
+
+          <div class="relative z-10 mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="/estimate/?property=residential"
+              class="inline-flex items-center gap-2 rounded-full bg-basalt px-5 py-3 text-sm font-bold text-white transition-all hover:bg-mineral"
+            >
+              Request Home Assessment &rarr;
+            </a>
+            <a
+              href="/residential/"
+              class="inline-flex items-center gap-1.5 rounded-full border border-basalt/15 bg-alabaster px-4 py-3 text-sm font-semibold text-basalt transition-colors hover:bg-limestone"
+            >
+              Residential Services
+            </a>
+            <a
+              href="/floor-care-guide/"
+              class="text-xs font-semibold text-mineral underline underline-offset-4 hover:text-basalt"
+            >
+              Floor Diagnostic
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- FACTUAL OPERATING STRIP (ZERO HYPE, PURE CLARITY) -->
+      <div class="mt-8 grid gap-3 rounded-2xl border border-basalt/10 bg-white/85 p-4 text-xs text-basalt/75 sm:grid-cols-3 sm:p-5">
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mineral/10 font-mono text-[11px] font-bold text-mineral">01</span>
+          <p><strong class="text-basalt">Compatibility before coatings:</strong> We verify existing finishes and past cleaners before recommending a recoat, seal, or polish.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mineral/10 font-mono text-[11px] font-bold text-mineral">02</span>
+          <p><strong class="text-basalt">Photo-first pre-assessment:</strong> Upload one clear daylight floor photo to `/estimate/` so we can scope options accurately.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mineral/10 font-mono text-[11px] font-bold text-mineral">03</span>
+          <p><strong class="text-basalt">Clear local coverage:</strong> Serving 18 Greater Cleveland &amp; Northeast Ohio communities. Free in-home visits within 20 min of Broadview Heights ($50 beyond).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE MATERIAL SHOWROOM ("FIND YOUR SURFACE")
+       ========================================================= -->
+  <section id="surfaces" class="border-b border-basalt/10 bg-white py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow text-bronze">Material Showroom</p>
+          <h2 class="font-display mt-2 text-3xl font-semibold tracking-tight text-basalt sm:text-4xl">
+            Find your surface.
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-basalt/70 sm:text-base">
+            Every material has a right treatment—and real limits. Select your floor below to see what works, what doesn&rsquo;t, and what to photograph.
+          </p>
+        </div>
+        <a href="/services/" class="text-sm font-semibold text-mineral underline underline-offset-4 hover:text-basalt">
+          View all 7 service guides &rarr;
+        </a>
+      </div>
+
+      <!-- Anchor targets preserved for legacy cross-links -->
+      <div id="wood" class="sr-only"></div>
+      <div id="tile" class="sr-only"></div>
+      <div id="marble" class="sr-only"></div>
+
+      <!-- Surface Tabs -->
+      <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Surface categories">
+        {services.map((s, idx) => {
+          const media = SERVICE_MEDIA[s.id];
+          return (
+            <button
+              type="button"
+              role="tab"
+              data-surface-tab={s.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'surface-tab rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm cursor-pointer',
+                idx === 0
+                  ? 'border-basalt bg-basalt text-white shadow-sm'
+                  : 'border-basalt/15 bg-alabaster text-basalt/80 hover:border-basalt/40',
+              ]}
+            >
+              {media?.shortLabel ?? s.name}
+            </button>
+          );
+        })}
+      </div>
+
+      <!-- Surface Panels (All 7 rendered in static HTML for SEO/AI visibility; JS toggles active panel) -->
+      <div class="mt-8">
+        {services.map((s, idx) => {
+          const media = SERVICE_MEDIA[s.id];
+          return (
+            <article
+              data-surface-panel={s.id}
+              hidden={idx !== 0}
+              class="grid gap-8 rounded-3xl border border-basalt/10 bg-alabaster p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+            >
+              <div class="lg:col-span-6">
+                <div class="overflow-hidden rounded-2xl border border-basalt/10 bg-basalt">
+                  <img
+                    src={media?.hero ?? s.photo}
+                    alt={s.photoAlt || `${s.name} in Greater Cleveland and Northeast Ohio`}
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              </div>
+              <div class="lg:col-span-6">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="eyebrow rounded-full bg-white px-3 py-1 text-mineral border border-basalt/10">
+                    {media?.audience === 'commercial'
+                      ? 'Commercial Focus'
+                      : media?.audience === 'residential'
+                        ? 'Residential Focus'
+                        : 'Commercial & Residential'}
+                  </span>
+                </div>
+                <h3 class="font-display mt-3 text-2xl font-semibold text-basalt sm:text-3xl">
+                  {s.name}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-basalt/80 sm:text-base">{s.summary}</p>
+                <p class="mt-3 text-sm leading-relaxed text-basalt/70">{s.problems}</p>
+
+                <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-2xl border border-basalt/10 bg-white p-4">
+                    <p class="eyebrow text-bronze">Honest Scope Limit</p>
+                    <p class="mt-1.5 text-xs leading-relaxed text-basalt/80">
+                      {media?.honestLimit}
+                    </p>
+                  </div>
+                  <div class="rounded-2xl border border-mineral/20 bg-mineral/5 p-4">
+                    <p class="eyebrow text-mineral">What to Photograph</p>
+                    <p class="mt-1.5 text-xs leading-relaxed text-basalt/80">
+                      {media?.photoTip}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={media?.estimateParam ?? '/estimate/'}
+                    class="rounded-full bg-basalt px-5 py-2.5 text-sm font-semibold text-white hover:bg-mineral"
+                  >
+                    Request Assessment &rarr;
+                  </a>
+                  <a
+                    href={`/services/${s.slug}/`}
+                    class="rounded-full border border-basalt/20 bg-white px-4 py-2.5 text-sm font-semibold text-basalt hover:bg-limestone"
+                  >
+                    Full Service Guide
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE CONDITION VS. REFERENCE SLIDER PREVIEW
+       ========================================================= -->
+  <section class="border-b border-basalt/10 bg-basalt py-20 text-white architectural-grid-dark">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <p class="eyebrow text-bronze-light">Visual Surface Study</p>
+          <h2 class="font-display mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Drag to compare worn traffic vs. reference finish.
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
+            See how embedded soil, dullness, and uneven sheen compare against a properly cleaned and compatible finish—for both commercial corridors and residential rooms.
+          </p>
+          <p class="mt-3 rounded-xl border border-white/10 bg-white/5 p-3.5 text-xs leading-relaxed text-white/65">
+            <strong class="text-white/90">Illustration note:</strong> These interactive studies are illustrative material references, not a measured customer property. Actual care depends on the material, existing finish, and inspection.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            <button type="button" data-compare-pair="hardwood" class="compare-btn rounded-full bg-bronze-light px-4 py-2 text-xs font-bold text-basalt cursor-pointer">
+              Residential Hardwood
+            </button>
+            <button type="button" data-compare-pair="lobby" class="compare-btn rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white cursor-pointer hover:bg-white/20">
+              Commercial Lobby
+            </button>
+            <button type="button" data-compare-pair="stone" class="compare-btn rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white cursor-pointer hover:bg-white/20">
+              Natural Stone
+            </button>
+            <button type="button" data-compare-pair="tile" class="compare-btn rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white cursor-pointer hover:bg-white/20">
+              Tile &amp; Grout
+            </button>
+          </div>
+
+          <div class="mt-7">
+            <a
+              href="/surface-explorer/"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-bronze-light underline underline-offset-4 hover:text-white"
+            >
+              Open full Surface Explorer (7 room studies) &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="relative">
+            <img-comparison-slider id="home-study-slider" class="w-full">
+              <img
+                slot="first"
+                id="study-img-before"
+                src="/assets/architecture/studies/hardwood-condition.webp"
+                alt="Illustrative worn residential hardwood surface condition"
+                width="1200"
+                height="800"
+                class="aspect-[16/10] w-full object-cover"
+              />
+              <img
+                slot="second"
+                id="study-img-after"
+                src="/assets/architecture/studies/hardwood-reference.webp"
+                alt="Illustrative clean and recoated residential hardwood reference finish"
+                width="1200"
+                height="800"
+                class="aspect-[16/10] w-full object-cover"
+              />
+            </img-comparison-slider>
+            <div class="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-white/60">
+              <span>&larr; Worn / Soiled Condition</span>
+              <span>Reference Finish &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VERIFIED NORTHEAST OHIO PROJECTS (REAL PHOTOS + PHOTOSWIPE)
+       ========================================================= -->
+  <section id="projects" class="border-b border-basalt/10 bg-alabaster py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow text-mineral">Verified Local Work</p>
+          <h2 class="font-display mt-2 text-3xl font-semibold tracking-tight text-basalt sm:text-4xl">
+            Real floors across Northeast Ohio.
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-basalt/70 sm:text-base">
+            No stock photography or exaggerated promises. Tap any project photo to zoom in and inspect the actual surface.
+          </p>
+        </div>
+        <a href="/projects/" class="text-sm font-semibold text-mineral underline underline-offset-4 hover:text-basalt">
+          Explore all case studies &rarr;
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2" data-pswp-gallery>
+        {projects.map((p) => {
+          const pm = PROJECT_MEDIA[p.slug];
+          return (
+            <article
+              id={p.anchor}
+              class="group flex flex-col overflow-hidden rounded-3xl border border-basalt/10 bg-white shadow-sm transition-shadow hover:shadow-xl"
+            >
+              <a
+                href={pm.hero}
+                data-pswp-src={pm.hero}
+                data-pswp-width="1440"
+                data-pswp-height="1080"
+                class="relative block overflow-hidden bg-basalt"
+              >
+                <img
+                  src={pm.hero}
+                  alt={`${p.title} in ${p.city}, Ohio — ${p.surface}`}
+                  width="1440"
+                  height="1080"
+                  loading="lazy"
+                  class="aspect-[16/11] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute left-4 top-4 rounded-full bg-basalt/80 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                  {p.city}, OH · {pm.audience}
+                </span>
+                <span class="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-basalt backdrop-blur-sm">
+                  Zoom photo
+                </span>
+              </a>
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <p class="eyebrow text-bronze">{p.surface}</p>
+                  <h3 class="font-display mt-1.5 text-2xl font-semibold text-basalt">
+                    <a href={`/projects/${p.slug}/`} class="hover:text-mineral">
+                      {p.title}
+                    </a>
+                  </h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-basalt/75">{p.summary}</p>
+                  <p class="mt-3 text-xs italic text-basalt/55">{pm.honestNote}</p>
+                </div>
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-basalt/10 pt-4 text-xs font-semibold">
+                  <a href={`/projects/${p.slug}/`} class="text-mineral hover:underline">
+                    Read project details &rarr;
+                  </a>
+                  <a href="/estimate/" class="text-basalt/70 hover:text-basalt">
+                    Request similar assessment
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE PLANNING TOOLS SUITE
+       ========================================================= -->
+  <section class="border-b border-basalt/10 bg-white py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-bronze">Optional Self-Service Tools</p>
+        <h2 class="font-display mt-2 text-3xl font-semibold tracking-tight text-basalt sm:text-4xl">
+          Not sure what your floor needs?
+        </h2>
+        <p class="mt-2 text-sm text-basalt/70 sm:text-base">
+          Use any tool below to diagnose marks, estimate room square footage, or map a commercial maintenance year—then pass your notes straight into an assessment request.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="/floor-care-guide/" class="group rounded-3xl border border-basalt/10 bg-alabaster p-6 transition-all hover:-translate-y-1 hover:border-mineral/40 hover:shadow-lg">
+          <span class="eyebrow text-mineral">01 · Diagnostic</span>
+          <h3 class="font-display mt-3 text-xl font-semibold text-basalt group-hover:text-mineral">
+            What&rsquo;s wrong with my floor?
+          </h3>
+          <p class="mt-2 text-sm text-basalt/70">
+            Match cloudiness, dullness, dark grout, or etching to the right treatment path in 60 seconds.
+          </p>
+          <span class="mt-5 inline-block text-xs font-bold text-mineral">Launch guide &rarr;</span>
+        </a>
+
+        <a href="/floor-area-calculator/" class="group rounded-3xl border border-basalt/10 bg-alabaster p-6 transition-all hover:-translate-y-1 hover:border-mineral/40 hover:shadow-lg">
+          <span class="eyebrow text-mineral">02 · Measurements</span>
+          <h3 class="font-display mt-3 text-xl font-semibold text-basalt group-hover:text-mineral">
+            Floor Area Calculator
+          </h3>
+          <p class="mt-2 text-sm text-basalt/70">
+            Add multiple rooms or corridors to calculate total square footage and carry dimensions into your request.
+          </p>
+          <span class="mt-5 inline-block text-xs font-bold text-mineral">Calculate area &rarr;</span>
+        </a>
+
+        <a href="/surface-explorer/" class="group rounded-3xl border border-basalt/10 bg-alabaster p-6 transition-all hover:-translate-y-1 hover:border-mineral/40 hover:shadow-lg">
+          <span class="eyebrow text-mineral">03 · Visual Study</span>
+          <h3 class="font-display mt-3 text-xl font-semibold text-basalt group-hover:text-mineral">
+            Surface Explorer
+          </h3>
+          <p class="mt-2 text-sm text-basalt/70">
+            Compare residential rooms and commercial lobbies side by side with interactive finish sliders.
+          </p>
+          <span class="mt-5 inline-block text-xs font-bold text-mineral">Explore rooms &rarr;</span>
+        </a>
+
+        <a href="/maintenance-planner/" class="group rounded-3xl border border-basalt/15 bg-basalt p-6 text-white transition-all hover:-translate-y-1 hover:shadow-lg">
+          <span class="eyebrow text-bronze-light">04 · Commercial</span>
+          <h3 class="font-display mt-3 text-xl font-semibold text-white group-hover:text-bronze-light">
+            Annual Care Planner
+          </h3>
+          <p class="mt-2 text-sm text-white/75">
+            Build a Q1–Q4 VCT, tile, and carpet schedule around your building&rsquo;s operating hours.
+          </p>
+          <span class="mt-5 inline-block text-xs font-bold text-bronze-light">Plan annual care &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TRANSPARENT 4-STEP PROCESS (#process)
+       ========================================================= -->
+  <section id="process" class="border-b border-basalt/10 bg-alabaster py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-bronze">From Preparation to Aftercare</p>
+        <h2 class="font-display mt-2 text-3xl font-semibold tracking-tight text-basalt sm:text-4xl">
+          How an assessment and restoration works.
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['01', 'Photos or Walkthrough', 'Send a clear daylight photo online or schedule an on-site commercial walkthrough or in-home consultation.'],
+          ['02', 'Surface Compatibility Check', 'We identify material type, existing finish, wear layer, and past cleaning/polish products before quoting work.'],
+          ['03', 'Protected Execution', 'Work is scheduled around your household routine or commercial operating hours with clear drying and access guidance.'],
+          ['04', 'Plain-English Aftercare', 'You leave with neutral-cleaner guidance and realistic maintenance intervals—no locked-in mystery chemicals.'],
+        ].map(([num, heading, body]) => (
+          <div class="rounded-3xl border border-basalt/10 bg-white p-6">
+            <span class="font-mono text-2xl font-bold text-bronze">{num}</span>
+            <h3 class="font-display mt-3 text-xl font-semibold text-basalt">{heading}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-basalt/70">{body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       18 NORTHEAST OHIO COMMUNITIES DIRECTORY
+       ========================================================= -->
+  <section class="border-b border-basalt/10 bg-white py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow text-mineral">Service Coverage</p>
+          <h2 class="font-display mt-2 text-3xl font-semibold tracking-tight text-basalt sm:text-4xl">
+            Serving 18 Greater Cleveland &amp; Northeast Ohio communities.
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-basalt/70">
+            {SITE.consultationRadiusNote}
+          </p>
+        </div>
+        <a href="/service-areas/" class="text-sm font-semibold text-mineral underline underline-offset-4 hover:text-basalt">
+          View all service areas &rarr;
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        {AREA_GROUPS.map((group) => (
+          <div class="rounded-3xl border border-basalt/10 bg-alabaster p-6">
+            <p class="eyebrow text-bronze">{group.label}</p>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {group.cities.map((city) => (
+                <li>
+                  <a
+                    href={`/service-areas/${areaSlug(city)}/`}
+                    class="inline-block rounded-full border border-basalt/12 bg-white px-3.5 py-1.5 text-sm font-medium text-basalt transition-colors hover:border-mineral hover:bg-mineral hover:text-white"
+                  >
+                    {city}, OH
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PUBLISHED CLIENT FEEDBACK + LEARNING CENTER PREVIEW
+       ========================================================= -->
+  <section class="border-b border-basalt/10 bg-alabaster py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <!-- Verified Customer Excerpt -->
+        <div class="lg:col-span-5">
+          <p class="eyebrow text-bronze">Customer Feedback</p>
+          <blockquote class="mt-4 rounded-3xl border border-basalt/10 bg-white p-8 shadow-sm">
+            <p class="font-display text-2xl leading-snug text-basalt">
+              &ldquo;Danny was great to work with! He was very responsive, worked quickly, and did an amazing job.&rdquo;
+            </p>
+            <footer class="mt-5 flex items-center justify-between border-t border-basalt/10 pt-4 text-xs text-basalt/65">
+              <span class="font-semibold text-basalt">Alexa Meller Paley</span>
+              <span>Lakewood, Ohio · published excerpt</span>
+            </footer>
+          </blockquote>
+          <p class="mt-4 text-xs leading-relaxed text-basalt/60">
+            We only publish real, verified feedback and real Northeast Ohio project photography—never stock testimonials or inflated ratings.
+          </p>
+        </div>
+
+        <!-- Answer-First Learning Guides -->
+        <div class="lg:col-span-7">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="eyebrow text-mineral">Answer-First Guides</p>
+              <h2 class="font-display mt-1.5 text-2xl font-semibold text-basalt sm:text-3xl">
+                Surface care questions, answered plainly.
+              </h2>
+            </div>
+            <a href="/learn/" class="text-sm font-semibold text-mineral underline underline-offset-4 hover:text-basalt">
+              All 12 guides &rarr;
+            </a>
+          </div>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            {featuredGuides.map((g) => (
+              <a
+                href={`/learn/${g.slug}/`}
+                class="group rounded-2xl border border-basalt/10 bg-white p-5 transition-all hover:border-mineral/40 hover:shadow-md"
+              >
+                <span class="eyebrow text-[10px] text-bronze">{g.category}</span>
+                <h3 class="mt-1.5 text-base font-bold leading-snug text-basalt group-hover:text-mineral">
+                  {g.title}
+                </h3>
+                <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-basalt/70">
+                  {g.answer}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FINAL DUAL-PATH CONVERSION BAND + QUICK LAUNCHER
+       ========================================================= -->
+  <section class="bg-mineral py-20 text-white">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+      <p class="eyebrow text-bronze-light">Tell Us About Your Floors</p>
+      <h2 class="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+        Ready for an honest look at your floors?
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+        Share a quick daylight photo or request a commercial walkthrough. We&rsquo;ll tell you plainly what can be restored, what needs caution, and what makes sense for your schedule.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href="/estimate/?property=commercial&source=walkthrough"
+          class="rounded-full bg-bronze-light px-6 py-3.5 text-sm font-bold text-basalt shadow-lg transition-colors hover:bg-white"
+        >
+          Schedule Commercial Walkthrough &rarr;
+        </a>
+        <a
+          href="/estimate/?property=residential"
+          class="rounded-full bg-white px-6 py-3.5 text-sm font-bold text-basalt shadow-lg transition-colors hover:bg-alabaster"
+        >
+          Request Home Assessment &rarr;
+        </a>
+        <a
+          href={SITE.phoneHref}
+          class="rounded-full border border-white/30 px-6 py-3.5 font-mono text-sm font-semibold text-white transition-colors hover:bg-white/10"
+        >
+          Call {SITE.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Interactive Material Showroom Tabs
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-surface-tab]');
+    const panels = document.querySelectorAll<HTMLElement>('[data-surface-panel]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.surfaceTab;
+        tabs.forEach((t) => {
+          const active = t.dataset.surfaceTab === id;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('bg-basalt', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('border-basalt', active);
+          t.classList.toggle('bg-alabaster', !active);
+          t.classList.toggle('text-basalt/80', !active);
+          t.classList.toggle('border-basalt/15', !active);
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.surfacePanel !== id;
+        });
+      });
+    });
+
+    // Interactive Study Comparison Switcher
+    const studyMap: Record<string, [string, string, string]> = {
+      hardwood: [
+        '/assets/architecture/studies/hardwood-condition.webp',
+        '/assets/architecture/studies/hardwood-reference.webp',
+        'residential hardwood',
+      ],
+      lobby: [
+        '/assets/architecture/studies/lobby-condition.webp',
+        '/assets/architecture/studies/lobby-reference.webp',
+        'commercial lobby floor',
+      ],
+      stone: [
+        '/assets/architecture/studies/stone-condition.webp',
+        '/assets/architecture/studies/stone-reference.webp',
+        'natural stone floor',
+      ],
+      tile: [
+        '/assets/architecture/studies/tile-condition.webp',
+        '/assets/architecture/studies/tile-reference.webp',
+        'tile and grout floor',
+      ],
+    };
+    const beforeImg = document.getElementById('study-img-before') as HTMLImageElement | null;
+    const afterImg = document.getElementById('study-img-after') as HTMLImageElement | null;
+    const cmpBtns = document.querySelectorAll<HTMLButtonElement>('[data-compare-pair]');
+    cmpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.comparePair || 'hardwood';
+        const pair = studyMap[key];
+        if (!pair || !beforeImg || !afterImg) return;
+        beforeImg.src = pair[0];
+        beforeImg.alt = `Illustrative worn ${pair[2]} condition`;
+        afterImg.src = pair[1];
+        afterImg.alt = `Illustrative clean ${pair[2]} reference finish`;
+        cmpBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-bronze-light', active);
+          b.classList.toggle('text-basalt', active);
+          b.classList.toggle('font-bold', active);
+          b.classList.toggle('bg-white/10', !active);
+          b.classList.toggle('text-white', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-white/20', !active);
+        });
+      });
+    });
+  </script>
+</BaseLayout>
